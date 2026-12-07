@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tutta Coda — Toelettatura</title>
+
+<!-- ============================================================
+  GUIDA RAPIDA ALLA MODIFICA
+  ------------------------------------------------------------
+  VERSIONE: tema ROSSO con scritte BIANCHE (invertito).
+  Per tornare al tema bianco basta cambiare i colori in :root
+  e nel body/header/footer/nav.
+
+  Tutti i contenuti sono nel blocco SITE qui sotto.
+  Modifica SOLO il testo tra virgolette.
+  Per andare a capo dentro un testo usa \n (barra ROVESCIA!,
+  non "/n"), tutto su una riga, es.:
+      orari: "Lun–Ven 9:00–19:00\nSab 9:00–13:00",
+
+  BANNER INTESTAZIONE:
+  metti il file nella cartella del sito e compila bannerURL →
+  il banner sostituisce logo e scritte.
+
+  SLIDESHOW HOME:
+  metti 2 o più immagini nell'elenco slideshowHome (percorsi
+  relativi ad index.html, es. "img/foto1.jpg") e la home scorre
+  tra le foto in dissolvenza.
+  Se l'elenco è vuoto viene mostrata la sola fotoNegozio.
+  Su smartphone le foto sono mostrate INTERE (object-fit:contain);
+  su desktop riempiono il riquadro (object-fit:cover).
+
+  FOTO E PRODOTTI — ordine di lettura automatico:
+  1) cartelle locali (server locale attivo: python -m http.server 8000)
+  2) cartelle del repository GitHub (se githubUser/githubRepo compilati)
+  3) liste manuali qui sotto (fotoLavori / prodotti)
+
+  - Cartella FOTO: didascalia dal nome file:
+    "tosatura-cocker.jpg" → "Tosatura cocker"
+  - Cartella PRODOTTI: "shampoo-delicato-12,50.jpg"
+    → Shampoo delicato · 12,50 € ; descrizione opzionale da
+    "shampoo-delicato-12,50.txt" (testo sotto il prezzo).
+  - Le immagini di foto e prodotti NON vengono ritagliate:
+    mostrate intere, centrate, su un fondo neutro scuro.
+
+  TEMI SELEZIONABILI (decorazioni stagionali davanti al sito)
+  neutro | natalizio | pasquale | estivo | halloween | sconti
+============================================================ -->
+
+<script>
+const SITE = {
+  nomeNegozio: "A Tutta Coda",
+  slogan: "Toelettatura con passione, stile e delicatezza",
+
+  // ----- INTESTAZIONE -----
+  bannerURL: "img/logo_banner.webp",                      // sostituisce logo e scritte
+  logoURL: "SOSTITUISCI_CON_LINK_LOGO.png",                // usato solo se bannerURL è vuoto
+
+  // ----- SLIDESHOW HOME -----
+  slideshowHome: ["img/foto.png", "img/foto1.png","img/foto2.png"],         // es. [ "img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg" ]
+  fotoNegozio: "",   // usata se la lista è vuota
+  descrizione: "Il tuo punto di riferimento per tutto ciò che riguarda i nostri amici a quattro zampe! 🐶🐱 \nQui troverai novità, nuovi arrivi, offerte speciali \npromozioni, consigli e tante curiosità dal mondo Pet",
+
+  // ----- CARTELLE AUTOMATICHE -----
+  githubUser: "atuttacoda",
+  githubRepo: "home",
+  fotoFolder: "foto",
+  prodottiFolder: "prodotti",
+  
+  // ----- TEMA -----
+  tema: "natalizio",   // neutro | natalizio | pasquale | estivo | halloween | sconti
+  
+  // fallback manuali (usati solo se le cartelle non sono raggiungibili)
+  fotoLavori: [
+    { src: "SOSTITUISCI_FOTO_LAVORO_1.jpg", didascalia: "Tosatura cocker spaniel" },
+    { src: "SOSTITUISCI_FOTO_LAVORO_2.jpg", didascalia: "Bagno e spazzolatura gatto persiano" }
+  ],
+  prodotti: [
+    { nome: "Shampoo delicato", prezzo: "12,00 €", img: "SOSTITUISCI_FOTO_PROD.jpg", descrizione: "" }
+  ],
+
+  videoYouTube: [
+    { id: "dQw4w9WgXcQ", titolo: "Titolo del video" }
+  ],
+
+  personale: [
+    { nome: "Ottavia", ruolo: "Toelettatrice", bio: "Certificazioni, anni di esperienza, specializzazioni.", foto: "img/Ottavia.png" },
+    { nome: "Laura", ruolo: "Toelettatrice", bio: "Breve presentazione.", foto: "img/Laura.png" }
+  ],
+
+  indirizzo: "Fossalta di Portogruaro, Via Aldo Moro 1 int.G2",
+  telefono: "+39 3446940816",
+  email: "atuttacoda.it@gmail.com",
+  orari: "Lun-Mar-Sab 09.00 - 13.00 / 14.00 - 18.00\nMer-Gio-Ven 09.00 - 12.30 / 15.00 - 19.00\nDomenica chiuso",
+  lat: 45.77837, lon: 12.91824,
+
+  social: {
+    whatsapp: "https://www.whatsapp.com/channel/0029Vb98AC4LdQekK5TwD50A",
+    telegram: "https://t.me/atuttacodaofficial",
+    instagram: "https://www.instagram.com/atuttacoda",
+    tiktok: "https://tiktok.com/@atuttacoda",
+    facebook: "https://www.facebook.com/people/A-Tutta-Coda/61586968816106",
+    youtube: "https://youtube.com/@CANALE"
+  }
+};
+</script>
+
+<style>
+  :root{
+    --rosso:#6A0004;
+    --rosso-scuro:#4d0003;
+    --rosso-vivo:#8a0409;
+    --rosa-chiaro:#f0d3d4;      /* tono pastello per testi secondari su fondo rosso */
+    --linea:rgba(255,255,255,.22);
+    --fondo-immagine:#550104;   /* riquadro neutro scuro dietro foto e prodotti */
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family: Georgia, "Times New Roman", serif; color:#fff; background:var(--rosso); }
+
+  header{
+    background:var(--rosso);
+    border-bottom:3px solid #fff;
+    padding:24px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ display:flex; align-items:center; gap:18px; cursor:pointer; }
+  .brand img{ width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid #fff; }
+  .brand h1{
+    font-size:clamp(1.35rem, 3.4vw, 2.05rem);
+    font-weight:normal; letter-spacing:.1em; line-height:1.15;
+    color:#fff; text-transform:uppercase;
+  }
+  .brand .slogan{ font-style:italic; font-size:.85rem; color:var(--rosa-chiaro); letter-spacing:.04em; }
+
+  /* banner alternativo: quando attivo sostituisce logo e scritte */
+  #bannerHeader{
+    display:none;
+    flex:1 1 auto; min-width:0;
+    max-height:75px; width:100%;
+    object-fit:contain; cursor:pointer;
+  }
+  header.banner-attivo #bannerHeader{ display:block; }
+  header.banner-attivo .brand{ display:none; }
+
+  .hamburger{
+    background:none; border:1px solid #fff;
+    border-radius:4px; padding:10px 11px; cursor:pointer;
+    display:flex; flex-direction:column; gap:5px; flex-shrink:0;
+    transition:background .25s;
+  }
+  .hamburger:hover{ background:var(--rosso-vivo); }
+  .hamburger span{ width:24px; height:1.5px; background:#fff; }
+
+  nav{
+    position:fixed; top:0; left:-300px; width:280px; height:100%;
+    background:var(--rosso-scuro); border-right:3px solid #fff;
+    padding:88px 34px 34px;
+    transition:left .35s ease; z-index:50;
+  }
+  nav.open{ left:0; }
+  nav a{
+    display:block; color:#fff; text-decoration:none;
+    font-size:1.02rem; letter-spacing:.14em; text-transform:uppercase;
+    padding:16px 2px; border-bottom:1px solid var(--linea);
+    transition:padding-left .2s, opacity .2s; cursor:pointer;
+  }
+  nav a:hover{ padding-left:10px; opacity:.75; }
+  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .3s; z-index:40; }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+
+  main{ max-width:920px; margin:0 auto; background:var(--rosso); padding:56px 40px 64px; min-height:60vh; }
+  .pagina{ display:none; }
+  .pagina.attiva{ display:block; animation:sfade .45s ease; }
+  @keyframes sfade{ from{opacity:0; transform:translateY(10px);} to{opacity:1;} }
+
+  .sezione{
+    font-size:1.65rem; font-weight:normal; letter-spacing:.06em;
+    color:#fff; text-align:center;
+  }
+  .sezione::after{
+    content:""; display:block; width:64px; height:2px;
+    background:#fff; margin:14px auto 34px;
+  }
+  .sottosezione{
+    text-align:center; color:var(--rosa-chiaro);
+    letter-spacing:.2em; text-transform:uppercase; font-size:.85rem;
+    margin:10px 0 26px;
+  }
+
+  .intro-linea{
+    text-align:center; color:var(--rosa-chiaro); letter-spacing:.22em;
+    text-transform:uppercase; font-size:.8rem; margin-bottom:26px;
+  }
+
+  /* ---------- SLIDESHOW HOME ---------- */
+  #slideshow{
+    position:relative;
+    width:100%; height:420px;
+    overflow:hidden;
+    background:var(--rosso-scuro);
+  }
+  /* Desktop: foto a tutto riquadro */
+  #slideshow img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1.2s ease;
+  }
+  /* Smartphone: foto INTERE, senza ritagli */
+  @media (max-width:600px){
+  #slideshow img{ object-fit:contain; }
+  }
+  #slideshow img.visibile{ opacity:1; }
+
+  .descrizione{ font-size:1.08rem; line-height:1.9; max-width:680px; margin:36px auto 0; text-align:center; white-space:pre-line; }
+
+  .personale-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px; max-width:800px; margin:0 auto; }
+  .persona{ text-align:center; }
+  .persona img{ width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:18px; border:2px solid #fff; padding:4px; }
+  .persona h3{ font-weight:normal; color:#fff; letter-spacing:.04em; }
+  .persona .ruolo{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--rosa-chiaro); margin:7px 0 14px; }
+  .persona .bio{ font-size:.97rem; line-height:1.7; font-style:italic; color:#fff; opacity:.85; }
+
+  .mappa{ width:100%; height:360px; border:1px solid var(--linea); margin-bottom:34px; }
+  .info-lista{ text-align:center; line-height:2.1; font-size:1.05rem; margin-bottom:30px; white-space:pre-line; }
+  footer p{ white-space:pre-line; }
+  .info-lista strong{ color:#fff; font-weight:normal; letter-spacing:.06em; }
+  .azioni{ text-align:center; }
+  .btn{
+    display:inline-block; color:#fff; text-decoration:none;
+    border:1px solid #fff;
+    padding:13px 30px; margin:5px 7px; font-size:.88rem;
+    letter-spacing:.14em; text-transform:uppercase;
+    transition:background .25s, color .25s;
+  }
+  .btn:hover{ background:#fff; color:var(--rosso); }
+  .nota-privacy{ text-align:center; font-size:.82rem; color:var(--rosa-chiaro); margin-top:24px; font-style:italic; }
+
+  .foto-lavori{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:26px; margin-bottom:16px;
+  }
+  figure.lavoro{ margin:0; }
+
+  /* Immagini dei lavori: mostrate INTERE, senza ritagli,
+     centrate su fondo neutro scuro (object-fit:contain). */
+  figure.lavoro img{
+    width:100%; height:260px;
+    object-fit:contain;
+    background:var(--fondo-immagine);
+    display:block;
+  }
+  figure.lavoro figcaption{
+    text-align:center; font-style:italic; font-size:.92rem;
+    padding:12px 6px; color:var(--rosa-chiaro); border-bottom:1px solid var(--linea);
+  }
+  .blocco-video{ margin-top:46px; }
+  .video-wrap{
+    position:relative; width:100%; max-width:660px; aspect-ratio:16/9;
+    margin:0 auto; cursor:pointer; display:block; border:0; background:#111;
+  }
+  .video-wrap img.thumb{ width:100%; height:100%; object-fit:cover; opacity:.85; }
+  .play{
+    position:absolute; inset:0; margin:auto; width:70px; height:50px;
+    background:var(--rosso-vivo); border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .play::after{
+    content:""; border-left:20px solid #fff; border-top:12px solid transparent;
+    border-bottom:12px solid transparent; margin-left:4px;
+  }
+  .video-titolo{
+    text-align:center; font-weight:normal; color:#fff;
+    letter-spacing:.05em; margin:14px 0 36px;
+  }
+  .msg-foto{ text-align:center; font-style:italic; color:var(--rosa-chiaro); font-size:.95rem; margin:10px 0 30px; }
+
+  .prodotti-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:34px; max-width:860px; margin:0 auto; }
+  .prodotto{ text-align:center; }
+
+  /* Immagini prodotto: mostrate INTERE, senza ritagli.
+     Riquadro fisso e neutro scuro, foto centrata dentro. */
+  .prodotto img{
+    width:100%; height:220px;
+    object-fit:contain;
+    background:var(--fondo-immagine);
+    display:block;
+  }
+  .prodotto .nome{ margin:16px 0 8px; color:#fff; letter-spacing:.03em; font-size:1.02rem; }
+  .prodotto .prezzo{ color:var(--rosa-chiaro); letter-spacing:.1em; font-size:1.05rem; }
+  .prodotto .descrizione{
+    margin:10px 4px 20px; font-size:.93rem; line-height:1.65;
+    font-style:italic; color:#fff; opacity:.85; white-space:pre-line;
+  }
+
+  footer{ background:var(--rosso-scuro); color:#fff; border-top:3px solid #fff; padding:52px 30px 26px; }
+  .footer-int{ max-width:920px; margin:0 auto; text-align:center; }
+  .footer-int h3{
+    font-weight:normal; letter-spacing:.2em; text-transform:uppercase;
+    font-size:.85rem; margin-bottom:20px;
+  }
+  .footer-colonne{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:36px; text-align:center; font-size:.98rem; line-height:1.9;
+  }
+  footer a{ color:#fff; text-decoration:none; border-bottom:1px solid var(--linea); }
+  footer a:hover{ border-color:#fff; }
+  .social-row{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .social-icona{
+    display:inline-flex; width:44px; height:44px;
+    border:1px solid #fff; border-radius:50%;
+    align-items:center; justify-content:center;
+    transition:background .25s;
+  }
+  .social-icona:hover{ background:var(--rosso-vivo); }
+  .social-icona svg{ width:20px; height:20px; fill:#fff; }
+  .copyright{
+    max-width:920px; margin:40px auto 0; padding-top:20px;
+    border-top:1px solid var(--linea);
+    text-align:center; font-size:.82rem; color:var(--rosa-chiaro); font-style:italic;
+  }
+/* ---------- DECORAZIONI STAGIONALI (layer davanti al sito) ---------- */
+#decorazioni{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:999;
+  overflow:hidden;
+}
+.decor{
+  position:absolute;
+  top:-8vh;
+  user-select:none;
+  animation:caduta linear infinite;
+}
+@keyframes caduta{
+  0%   { transform:translateY(-10vh) translateX(var(--x0)) rotate(var(--r0)); }
+  25%  { transform:translateY(22vh)  translateX(var(--x1)) rotate(var(--r1)); }
+  50%  { transform:translateY(52vh)  translateX(var(--x2)) rotate(var(--r2)); }
+  75%  { transform:translateY(82vh)  translateX(var(--x3)) rotate(var(--r3)); }
+  100% { transform:translateY(115vh) translateX(var(--x0)) rotate(var(--r4)); }
+}
+</style>
+</head>
+<body>
+
+<header id="intestazione">
+  <img id="bannerHeader" alt="" onclick="vai('home')">
+  <div class="brand" onclick="vai('home')">
+    <img id="logoImg" alt="Logo A Tutta Coda">
+    <div>
+      <h1 id="titoloHeader"></h1>
+      <div class="slogan" id="sloganHeader"></div>
+    </div>
+  </div>
+  <button class="hamburger" aria-label="Apri il menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="overlay" onclick="toggleMenu()"></div>
+<nav id="menu">
+  <a onclick="vai('home')">Home</a>
+  <a onclick="vai('chisiamo')">Chi siamo</a>
+  <a onclick="vai('cometrovarci')">Come trovarci</a>
+  <a onclick="vai('lavori')">I nostri lavori</a>
+  <a onclick="vai('prodotti')">I nostri prodotti</a>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="pagina" id="home">
+    <p class="intro-linea" id="introLinea">Benvenuti</p>
+    <div id="slideshow"></div>
+    <p class="descrizione" id="descrizione"></p>
+  </section>
+
+  <!-- CHI SIAMO -->
+  <section class="pagina" id="chisiamo">
+    <h2 class="sezione">Chi siamo</h2>
+    <div class="personale-grid" id="grigliaPersonale"></div>
+  </section>
+
+  <!-- COME TROVARCI -->
+  <section class="pagina" id="cometrovarci">
+    <h2 class="sezione">Come trovarci</h2>
+    <iframe class="mappa" id="mappaOSM" scrolling="no" title="Mini mappa OpenStreetMap"></iframe>
+    <p class="info-lista" id="infoContatti"></p>
+    <div class="azioni">
+      <a class="btn" id="linkGM" target="_blank" rel="noopener">Apri in Google Maps</a>
+      <a class="btn" id="linkOSM" target="_blank" rel="noopener">Apri in OpenStreetMap</a>
+    </div>
+    <p class="nota-privacy">La mappa è fornita da OpenStreetMap; nessun cookie di Google viene caricato finché non apri tu stesso Google Maps.</p>
+  </section>
+
+  <!-- I NOSTRI LAVORI -->
+  <section class="pagina" id="lavori">
+    <h2 class="sezione">I nostri lavori</h2>
+
+    <div class="sottosezione">Fotografie</div>
+    <div class="foto-lavori" id="grigliaFoto"></div>
+    <p class="msg-foto" id="msgFoto"></p>
+
+    <div class="blocco-video">
+      <div class="sottosezione">Video</div>
+      <div id="areaVideo"></div>
+      <p class="nota-privacy">I video vengono caricati da YouTube soltanto quando li avvii.</p>
+    </div>
+  </section>
+
+  <!-- PRODOTTI -->
+  <section class="pagina" id="prodotti">
+    <h2 class="sezione">I nostri prodotti</h2>
+    <div class="prodotti-grid" id="grigliaProdotti"></div>
+    <p class="msg-foto" id="msgProdotti"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-int">
+    <div class="footer-colonne">
+      <div>
+        <h3>Contatti</h3>
+        <p id="footIndirizzo"></p>
+        <p id="footTelefono"></p>
+        <p id="footEmail"></p>
+        <p id="footOrari"></p>
+      </div>
+      <div>
+        <h3>Seguici sui social</h3>
+        <div class="social-row" id="socialRow"></div>
+      </div>
+    </div>
+    <div class="copyright">© <span id="anno"></span> <span id="footNome"></span> — Tutti i diritti riservati</div>
+  </div>
+</footer>
+
+<script>
+/* ---- Popolamento automatico dalla configurazione ---- */
+const $ = id => document.getElementById(id);
+
+$("titoloHeader").textContent = SITE.nomeNegozio;
+$("sloganHeader").textContent = SITE.slogan || "";
+$("footNome").textContent = SITE.nomeNegozio;
+$("introLinea").textContent = SITE.nomeNegozio;
+$("logoImg").src = SITE.logoURL;
+$("descrizione").textContent = SITE.descrizione;
+$("anno").textContent = new Date().getFullYear();
+
+/* Intestazione: banner PNG pronto (sostituisce logo + scritte),
+   altrimenti restano logo, nome e slogan */
+(function impostaIntestazione(){
+  if(SITE.bannerURL && !SITE.bannerURL.includes("SOSTITUISCI")){
+    $("bannerHeader").src = SITE.bannerURL;
+    $("intestazione").classList.add("banner-attivo");
+  }
+})();
+
+/* ---- SLIDESHOW HOME ----
+   Usa le immagini elencate in slideshowHome; se la lista è vuota
+   (o contiene ancora segnaposto) mostra la sola fotoNegozio. */
+(function impostaSlideshow(){
+  const valide = (SITE.slideshowHome || []).filter(u => u && !u.includes("SOSTITUISCI"));
+  const immagini = valide.length ? valide
+                                 : [SITE.fotoNegozio].filter(u => u && !u.includes("SOSTITUISCI"));
+  const contenitore = $("slideshow");
+  if(!immagini.length){
+    contenitore.style.display = "none";
+    return;
+  }
+  immagini.forEach((src, i) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Immagine del salone";
+    img.loading = i === 0 ? "eager" : "lazy";
+    if(i === 0) img.classList.add("visibile");
+    contenitore.appendChild(img);
+  });
+  if(immagini.length > 1){
+    const foto = contenitore.querySelectorAll("img");
+    let indice = 0;
+    setInterval(() => {
+      foto[indice].classList.remove("visibile");
+      indice = (indice + 1) % foto.length;
+      foto[indice].classList.add("visibile");
+    }, 3000);
+  }
+})();
+
+$("grigliaPersonale").innerHTML = SITE.personale.map(p =>
+  `<div class="persona">
+     <img src="${p.foto}" alt="Foto di ${p.nome}">
+     <h3>${p.nome}</h3><div class="ruolo">${p.ruolo}</div>
+     <p class="bio">${p.bio}</p>
+   </div>`).join("");
+
+const q = `${SITE.lat},${SITE.lon}`;
+const URL_MAPPA = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE.lon-0.004}%2C${SITE.lat-0.002}%2C${SITE.lon+0.004}%2C${SITE.lat+0.002}&layer=mapnik&marker=${SITE.lat}%2C${SITE.lon}`;
+$("infoContatti").innerHTML =
+  `<strong>Indirizzo</strong> ${SITE.indirizzo}<br>
+   <strong>Telefono</strong> ${SITE.telefono}<br>
+   <strong>Email</strong> ${SITE.email}<br>
+   <strong>Orari</strong> ${SITE.orari}`;
+$("linkGM").href = `https://maps.app.goo.gl/ThsnSByPNqFhjFSLA`;
+$("linkOSM").href = `https://www.openstreetmap.org/?mlat=${SITE.lat}&mlon=${SITE.lon}#map=17/${SITE.lat}/${SITE.lon}`;
+
+/* ---- VIDEO (YouTube, click-to-load) ---- */
+$("areaVideo").innerHTML = SITE.videoYouTube.map(v =>
+  `<div class="video-wrap" onclick="caricaVideo(this,'${v.id}')">
+     <img class="thumb" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Anteprima: ${v.titolo}" loading="lazy">
+     <div class="play" title="Avvia il video"></div>
+   </div>
+   <h3 class="video-titolo">${v.titolo}</h3>`).join("");
+
+function caricaVideo(el,id){
+  el.outerHTML = `<iframe class="video-wrap" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"
+     title="Video YouTube" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+
+/* ---- UTILITY NOMI FILE ---- */
+const EXT_IMG = /\.(jpe?g|png|webp|gif)$/i;
+const EXT_TXT = /\.txt$/i;
+
+function senzaEstensione(nome){
+  return nome.replace(EXT_IMG, "").replace(EXT_TXT, "");
+}
+function titolizza(testo){
+  const t = testo.replace(/[-_]+/g," ").trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function didascaliaDaNome(nomeFile){
+  return titolizza(senzaEstensione(nomeFile));
+}
+function parseNomePrezzo(nomeFile){
+  const base = senzaEstensione(nomeFile);
+  const m = base.match(/^(.*?)[-_\s]+(\d+(?:[.,]\d{1,2})?)\s*(?:euro|eur|€)?$/i);
+  if(m){
+    const prezzo = m[2].replace(".", ",") + " €";
+    return { nome: titolizza(m[1]), prezzo: prezzo };
+  }
+  return { nome: titolizza(base), prezzo: "" };
+}
+function chiaveAbbinamento(nomeFile){
+  return senzaEstensione(nomeFile).toLowerCase().replace(/[\s\-_]+/g,"");
+}
+function escapeHtml(testo){
+  return testo
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---- LETTURA CARTELLE ----
+   1) server locale (python -m http.server) → elenco directory HTML
+   2) repository GitHub → API pubblica
+   Entrambe restituiscono elenchi del tipo { name, url } */
+
+async function elencaCartellaLocale(cartella){
+  const risposta = await fetch(cartella + "/");
+  if(!risposta.ok) throw new Error("cartella non raggiungibile");
+  const html = await risposta.text();
+  /* riconosce l'elenco directory del server locale di Python */
+  if(!/Directory listing for/i.test(html)) throw new Error("non è un elenco directory");
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const nomi = [];
+  doc.querySelectorAll("a").forEach(a => {
+    const href = a.getAttribute("href") || "";
+    if(/^https?:/i.test(href)) return;
+    const nome = decodeURIComponent(href.split("/").filter(Boolean).pop() || "");
+    if(!nome || nome === ".." || nome.endsWith("/")) return;
+    nomi.push(nome);
+  });
+  if(!nomi.length) throw new Error("cartella vuota");
+  return nomi.map(nome => ({ name: nome, url: cartella + "/" + encodeURIComponent(nome) }));
+}
+
+async function elencaCartellaGitHub(cartella){
+  if(!(SITE.githubUser && SITE.githubRepo)) throw new Error("GitHub non configurato");
+  const url = `https://api.github.com/repos/${SITE.githubUser}/${SITE.githubRepo}/contents/${cartella}`;
+  const risposta = await fetch(url);
+  if(!risposta.ok) throw new Error("GitHub API: " + risposta.status);
+  const file = await risposta.json();
+  return file.filter(f => f.type === "file").map(f => ({ name: f.name, url: f.download_url }));
+}
+
+async function prendiFile(cartella){
+  try{ return await elencaCartellaLocale(cartella); }
+  catch(e){ /* provo con GitHub */ }
+  return await elencaCartellaGitHub(cartella);
+}
+
+function mostraFoto(lista){
+  $("grigliaFoto").innerHTML = lista.map(f =>
+    `<figure class="lavoro"><img src="${f.src}" alt="${escapeHtml(f.didascalia)}" loading="lazy"><figcaption>${escapeHtml(f.didascalia)}</figcaption></figure>`).join("");
+}
+
+function mostraProdotti(lista){
+  $("grigliaProdotti").innerHTML = lista.map(p =>
+    `<div class="prodotto">
+       <img src="${p.img}" alt="${escapeHtml(p.nome)}" loading="lazy">
+       <div class="nome">${escapeHtml(p.nome)}</div>
+       ${p.prezzo ? `<div class="prezzo">${escapeHtml(p.prezzo)}</div>` : ""}
+       ${p.descrizione ? `<div class="descrizione">${escapeHtml(p.descrizione)}</div>` : ""}
+     </div>`).join("");
+}
+function inserisciDescrizione(posizione, testo){
+  const scheda = $("grigliaProdotti").children[posizione];
+  if(scheda){
+    const div = document.createElement("div");
+    div.className = "descrizione";
+    div.textContent = testo.trim();
+    scheda.appendChild(div);
+  }
+}
+
+const fotoManualicheMostrabili = () =>
+  SITE.fotoLavori.filter(f => f.src && !f.src.includes("SOSTITUISCI"));
+const prodottiManualiMostrabili = () =>
+  SITE.prodotti.filter(p => p.img && !p.img.includes("SOSTITUISCI"));
+
+async function caricaTesto(url){
+  const risposta = await fetch(url);
+  if(!risposta.ok) throw new Error("testo non raggiungibile");
+  return await risposta.text();
+}
+
+const MSG_CARTELLE = "Cartella non raggiungibile. In locale: apri un terminale nella cartella del sito e lancia \"python -m http.server 8000\", poi visita http://localhost:8000 — oppure pubblica su GitHub e compila githubUser/githubRepo.";
+
+async function caricaContenuti(){
+  /* --- FOTO --- */
+  let fotoOK = false;
+  try{
+    const file = await prendiFile(SITE.fotoFolder);
+    const immagini = file
+      .filter(f => EXT_IMG.test(f.name))
+      .map(f => ({ src: f.url, didascalia: didascaliaDaNome(f.name) }));
+    if(immagini.length){ mostraFoto(immagini); fotoOK = true; }
+  }catch(e){}
+  if(!fotoOK){
+    const manuali = fotoManualicheMostrabili();
+    if(manuali.length) mostraFoto(manuali);
+    else $("msgFoto").textContent = MSG_CARTELLE;
+  }
+
+  /* --- PRODOTTI (immagini + descrizioni da .txt) --- */
+  let prodottiOK = false;
+  try{
+    const file = await prendiFile(SITE.prodottiFolder);
+    const txtURL = {};
+    file.filter(f => EXT_TXT.test(f.name))
+        .forEach(f => { txtURL[chiaveAbbinamento(f.name)] = f.url; });
+    const immagini = file.filter(f => EXT_IMG.test(f.name));
+    if(immagini.length){
+      const prodotti = immagini.map(f => {
+        const np = parseNomePrezzo(f.name);
+        return { img: f.url, nome: np.nome, prezzo: np.prezzo };
+      });
+      mostraProdotti(prodotti);
+      immagini.forEach((f, posizione) => {
+        const urlTxt = txtURL[chiaveAbbinamento(f.name)];
+        if(urlTxt){
+          caricaTesto(urlTxt)
+            .then(testo => { if(testo.trim()) inserisciDescrizione(posizione, testo); })
+            .catch(() => {});
+        }
+      });
+      prodottiOK = true;
+    }
+  }catch(e){}
+  if(!prodottiOK){
+    const manuali = prodottiManualiMostrabili();
+    if(manuali.length) mostraProdotti(manuali);
+    else $("msgProdotti").textContent = MSG_CARTELLE;
+  }
+}
+caricaContenuti();
+
+$("footIndirizzo").innerHTML = SITE.indirizzo;
+$("footTelefono").innerHTML = "Tel. <a href='tel:" + SITE.telefono.replace(/\s/g,"") + "'>" + SITE.telefono + "</a>";
+$("footEmail").innerHTML = "<a href='mailto:" + SITE.email + "'>" + SITE.email + "</a>";
+$("footOrari").textContent = SITE.orari;
+
+const icone = {
+  whatsapp:`<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5 14.2c-.2.6-1.2 1.1-1.7 1.1-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.7 1.8.8 1.9c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.2.5.3.6.4 0 .2 0 .7-.3 1.3z"/></svg>`,
+  telegram:`<svg viewBox="0 0 24 24"><path d="M21.9 3.4 2.7 10.9c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.3l-9.2 8.3-.3 5c.5 0 .8-.2 1.1-.6l2.7-2.6 5.6 4.2c1 .6 1.8.3 2-.9L22.6 4.7c.2-1-.4-1.6-1.4-1.3z"/></svg>`,
+  instagram:`<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.2-2.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>`,
+  tiktok:`<svg viewBox="0 0 24 24"><path d="M16.6 2h-3.1v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .9.1V9.3a6 6 0 1 0 5.1 5.9V8.6a6.9 6.9 0 0 0 4 1.3V6.7a4 4 0 0 1-3.1-3c-.2-.6-.5-1.1-1-1.7z"/></svg>`,
+  facebook:`<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>`,
+  youtube:`<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg>`
+};
+const nomiSocial = { whatsapp:"WhatsApp", telegram:"Telegram", instagram:"Instagram", tiktok:"TikTok", facebook:"Facebook", youtube:"YouTube" };
+$("socialRow").innerHTML = Object.entries(SITE.social)
+  .filter(([k,u]) => u && !u.includes("SOSTITUISCI"))
+  .map(([k,u]) => `<a class="social-icona" href="${u}" target="_blank" rel="noopener" aria-label="${nomiSocial[k]}" title="${nomiSocial[k]}">${icone[k]}</a>`).join("");
+
+/* ---- Navigazione ---- */
+const pagineValide = ["home","chisiamo","cometrovarci","lavori","prodotti"];
+function vai(id){
+  if(!pagineValide.includes(id)) id = "home";
+  document.querySelectorAll(".pagina").forEach(s => s.classList.remove("attiva"));
+  $("menu").classList.remove("open");
+  document.querySelector(".overlay").classList.remove("show");
+  $(id).classList.add("attiva");
+  if(id === "cometrovarci" && !$("mappaOSM").getAttribute("src")){
+    $("mappaOSM").src = URL_MAPPA;
+  }
+  window.scrollTo({top:0});
+}
+function toggleMenu(){
+  $("menu").classList.toggle("open");
+  document.querySelector(".overlay").classList.toggle("show");
+}
+/* ---- Decorazioni stagionali ---- */
+(function impostaDecorazioni(){
+  const PERSONAGGI = {
+    natalizio: ["❄️","🎅","⛄","🎄","🎁"],
+    pasquale:  ["🐣","🌷","🥚","🐰"],
+    estivo:    ["🌞","🍉","⛱️","🌸"],
+    halloween: ["🎃","👻","🕸️","🦇"],
+    sconti:    ["💯","🤑","💶","💸"]
+  };
+ const personaggi = PERSONAGGI[SITE.tema];
+  if(!personaggi) return;
+
+  const layer = document.createElement("div");
+  layer.id = "decorazioni";
+  document.body.appendChild(layer);
+
+  const NUMERO = 14;
+  const casuale = (min, max) => min + Math.random() * (max - min);
+
+  for(let i = 0; i < NUMERO; i++){
+    const el = document.createElement("div");
+    el.className = "decor";
+    el.textContent = personaggi[Math.floor(Math.random() * personaggi.length)];
+
+    el.style.left = casuale(-5, 100) + "vw";
+    el.style.fontSize = casuale(14, 44) + "px";
+    el.style.opacity = casuale(.4, 1);
+    el.style.animationDuration = casuale(7, 20) + "s";
+    el.style.animationDelay = -casuale(0, 20) + "s";
+
+    /* percorso unico per ogni elemento:
+       oscillazione laterale ±, rotazione in senso casuale */
+    const oscilla = casuale(-12, 12);          // ampiezza dello sway (vw)
+    const verso   = Math.random() < .5 ? 1 : -1; // senso di rotazione
+    el.style.setProperty("--x0", "0vw");
+    el.style.setProperty("--x1", (oscilla) + "vw");
+    el.style.setProperty("--x2", (-oscilla) + "vw");
+    el.style.setProperty("--x3", (oscilla * .6) + "vw");
+    el.style.setProperty("--r0", "0deg");
+    el.style.setProperty("--r1", (verso * casuale(60, 180)) + "deg");
+    el.style.setProperty("--r2", (verso * casuale(200, 380)) + "deg");
+    el.style.setProperty("--r3", (verso * casuale(420, 560)) + "deg");
+    el.style.setProperty("--r4", (verso * 720) + "deg");
+
+    layer.appendChild(el);
+  }
+})();
+vai("home");
+</script>
+</body>
+</html>
