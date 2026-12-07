@@ -322,9 +322,9 @@ const SITE = {
 .col-info{ text-align:center; padding:10px 12px; }
 .col-titolo{
   font-weight:normal; letter-spacing:.2em; text-transform:uppercase;
-  font-size:.88rem; color:var(--rosa-chiaro); margin-bottom:14px;
+  font-size:.88rem; color:var(--grigio-caldo); margin-bottom:14px;
 }
-.col-info .info-lista{ margin-bottom:0; }
+.col-info .info-lista{ margin-bottom:0; line-height:1.7; }
 @media (max-width:600px){
   .due-colonne{ grid-template-columns:1fr; gap:24px; }
 }
@@ -391,27 +391,42 @@ const SITE = {
 
   <!-- COME TROVARCI -->
   <section class="pagina" id="cometrovarci">
-  <h2 class="sezione">Come trovarci</h2>
+    <h2 class="sezione">Come trovarci</h2>
 
-  <div class="due-colonne">
-    <div class="col-info">
-      <h3 class="col-titolo">Contatti</h3>
-      <p class="info-lista" id="infoContatti"></p>
+    <div class="due-colonne">
+      <div class="col-info">
+        <h3 class="col-titolo">Contatti</h3>
+        <p class="info-lista" id="infoContatti"></p>
+      </div>
+      <div class="col-info">
+        <h3 class="col-titolo">Orari</h3>
+        <p class="info-lista" id="infoOrari"></p>
+      </div>
     </div>
-    <div class="col-info">
-      <h3 class="col-titolo">Orari</h3>
-      <p class="info-lista" id="infoOrari"></p>
+
+    <iframe class="mappa" id="mappaOSM" scrolling="no" title="Mini mappa OpenStreetMap"></iframe>
+
+    <div class="azioni">
+      <a class="btn" id="linkGM" target="_blank" rel="noopener">Apri in Google Maps</a>
+      <a class="btn" id="linkOSM" target="_blank" rel="noopener">Apri in OpenStreetMap</a>
     </div>
-  </div>
+    <p class="nota-privacy">La mappa è fornita da OpenStreetMap 😜 ; nessun cookie di Google viene caricato finché non apri tu stesso Google Maps.</p>
+  </section>
 
-  <iframe class="mappa" id="mappaOSM" scrolling="no" title="Mini mappa OpenStreetMap"></iframe>
+  <!-- I NOSTRI LAVORI -->
+  <section class="pagina" id="lavori">
+    <h2 class="sezione">I nostri lavori</h2>
 
-  <div class="azioni">
-    <a class="btn" id="linkGM" target="_blank" rel="noopener">Apri in Google Maps</a>
-    <a class="btn" id="linkOSM" target="_blank" rel="noopener">Apri in OpenStreetMap</a>
-  </div>
-  <p class="nota-privacy">La mappa è fornita da OpenStreetMap 😜 ; nessun cookie di Google viene caricato finché non apri tu stesso Google Maps.</p>
-</section>
+    <div class="sottosezione">Fotografie</div>
+    <div class="foto-lavori" id="grigliaFoto"></div>
+    <p class="msg-foto" id="msgFoto"></p>
+
+    <div class="blocco-video">
+      <div class="sottosezione">Video</div>
+      <div id="areaVideo"></div>
+      <p class="nota-privacy">I video vengono caricati da YouTube soltanto quando li avvii.</p>
+    </div>
+  </section>
 
   <!-- PRODOTTI -->
   <section class="pagina" id="prodotti">
@@ -501,7 +516,8 @@ $("grigliaPersonale").innerHTML = SITE.personale.map(p =>
    </div>`).join("");
 
 const q = `${SITE.lat},${SITE.lon}`;
-const URL_MAPPA = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE.lon-0.004}%2C${SITE.lat-0.002}%2C${SITE.lon+0.004}%2C${SITE.lat+0.002}&layer=mapnik&marker=${SITE.lat}%2C${SITE.lon}`;$("infoContatti").innerHTML =
+const URL_MAPPA = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE.lon-0.004}%2C${SITE.lat-0.002}%2C${SITE.lon+0.004}%2C${SITE.lat+0.002}&layer=mapnik&marker=${SITE.lat}%2C${SITE.lon}`;
+$("infoContatti").innerHTML =
   `<strong>Indirizzo</strong> ${SITE.indirizzo}<br>
    <strong>Telefono</strong> ${SITE.telefono}<br>
    <strong>Email</strong> ${SITE.email}`;
