@@ -82,7 +82,7 @@ const SITE = {
     { nome: "Laura", ruolo: "Toelettatrice", bio: "Breve presentazione.", foto: "img/Laura.png" }
   ],
 
-  indirizzo: "Fossalta di Portogruaro, \nVia Aldo Moro 1 int.G2",
+  indirizzo: "Fossalta di Portogruaro, Via Aldo Moro 1 int.G2",
   telefono: "+39 3446940816",
   email: "atuttacoda.it@gmail.com",
   orari: "Lun-Mar-Sab 09.00 - 13.00 / 14.00 - 18.00\nMer-Gio-Ven 09.00 - 12.30 / 15.00 - 19.00\nDomenica chiuso",
@@ -324,8 +324,8 @@ const SITE = {
   font-weight:normal; letter-spacing:.2em; text-transform:uppercase;
   font-size:.88rem; color:var(--grigio-caldo); margin-bottom:14px;
 }
-.col-info .info-lista{ margin-bottom:0; line-height:0,5; }
-@media (max-width:600px){
+.col-info .info-lista{ margin-bottom:0; line-height:1,7; }
+@media (max-width:650px){
   .due-colonne{ grid-template-columns:1fr; gap:24px; }
 }
 /* ---------- DECORAZIONI STAGIONALI (layer davanti al sito) ---------- */
@@ -517,10 +517,7 @@ $("grigliaPersonale").innerHTML = SITE.personale.map(p =>
 
 const q = `${SITE.lat},${SITE.lon}`;
 const URL_MAPPA = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE.lon-0.004}%2C${SITE.lat-0.002}%2C${SITE.lon+0.004}%2C${SITE.lat+0.002}&layer=mapnik&marker=${SITE.lat}%2C${SITE.lon}`;
-$("infoContatti").innerHTML =
-  `<strong>Indirizzo</strong> ${SITE.indirizzo}<br>
-   <strong>Telefono</strong> ${SITE.telefono}<br>
-   <strong>Email</strong> ${SITE.email}`;
+$("infoContatti").innerHTML = `<strong>Indirizzo</strong> ${SITE.indirizzo}<br><strong>Telefono</strong> ${SITE.telefono}<br><strong>Email</strong> ${SITE.email}`;
 $("infoOrari").textContent = SITE.orari;
 $("linkGM").href = `https://maps.app.goo.gl/ThsnSByPNqFhjFSLA`;
 $("linkOSM").href = `https://www.openstreetmap.org/?mlat=${SITE.lat}&mlon=${SITE.lon}#map=17/${SITE.lat}/${SITE.lon}`;
