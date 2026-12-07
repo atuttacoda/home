@@ -21,11 +21,11 @@
   SLIDESHOW HOME:
   metti 2 o più immagini nell'elenco slideshowHome (percorsi
   relativi ad index.html, es. "img/foto1.jpg") e la home scorre
-  tra le foto in dissolvenza ogni 5 secondi.
+  tra le foto in dissolvenza.
   Se l'elenco è vuoto viene mostrata la sola fotoNegozio.
 
   FOTO E PRODOTTI — ordine di lettura automatico:
-  1) cartelle locali (server locale attivo)
+  1) cartelle locali (server locale attivo: python -m http.server 8000)
   2) cartelle del repository GitHub (se githubUser/githubRepo compilati)
   3) liste manuali qui sotto (fotoLavori / prodotti)
 
@@ -36,6 +36,12 @@
     "shampoo-delicato-12,50.txt" (testo sotto il prezzo).
   - Le immagini di foto e prodotti NON vengono ritagliate:
     mostrate intere, centrate, su un fondo neutro chiaro.
+
+  LIGHTBOX:
+  le immagini di foto e prodotti sono CLICCABILI: si aprono
+  in grande al centro dello schermo, con il resto della pagina
+  scurito. Si chiude cliccando lo sfondo scuro, la X, o Esc.
+  La slideshow della home NON è cliccabile (by design).
 
   TEMI SELEZIONABILI
   neutro | natalizio | pasquale | estivo | halloween | sconti
@@ -324,9 +330,37 @@ const SITE = {
   font-weight:normal; letter-spacing:.2em; text-transform:uppercase;
   font-size:.88rem; color:var(--grigio-caldo); margin-bottom:14px;
 }
-.col-info .info-lista{ margin-bottom:0; line-height:1,7; }
+.col-info .info-lista{ margin-bottom:0; line-height:1.7; }
 @media (max-width:650px){
   .due-colonne{ grid-template-columns:1fr; gap:24px; }
+}
+/* ---------- IMMAGINI CLICCABILI (lightbox) ---------- */
+.cliccabile{ cursor:zoom-in; }
+#lightbox{
+  position:fixed; inset:0; z-index:1000;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+  background:rgba(20,8,9,.9);
+  opacity:0; pointer-events:none;
+  transition:opacity .3s ease;
+  padding:30px 20px 40px;
+}
+#lightbox.aperto{ opacity:1; pointer-events:auto; }
+#lightbox img{
+  max-width:min(90vw,900px); max-height:72vh;
+  object-fit:contain; display:block;
+  border:6px solid #fff;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+}
+#lightbox .lb-didascalia{
+  color:#fff; margin-top:18px; font-style:italic;
+  font-size:.98rem; text-align:center; max-width:85vw;
+}
+#lightbox .lb-chiudi{
+  position:absolute; top:10px; right:22px;
+  color:#fff; font-size:40px; line-height:1;
+  cursor:pointer; user-select:none;
+  font-family:Arial, sans-serif;
 }
 /* ---------- DECORAZIONI STAGIONALI (layer davanti al sito) ---------- */
 #decorazioni{
@@ -455,6 +489,13 @@ const SITE = {
   </div>
 </footer>
 
+<!-- LIGHTBOX: popup per le immagini cliccate -->
+<div id="lightbox">
+  <span class="lb-chiudi" aria-label="Chiudi">&times;</span>
+  <img id="lbImg" alt="">
+  <div class="lb-didascalia" id="lbDidascalia"></div>
+</div>
+
 <script>
 /* ---- Popolamento automatico dalla configurazione ---- */
 const $ = id => document.getElementById(id);
@@ -479,7 +520,8 @@ $("anno").textContent = new Date().getFullYear();
 /* ---- SLIDESHOW HOME ----
    Usa le immagini elencate in slideshowHome; se la lista è vuota
    (o contiene ancora segnaposto) mostra la sola fotoNegozio.
-   Dissolvenza tra le foto ogni 5 secondi. */
+   Dissolvenza tra le foto ogni 3 secondi.
+   (La slideshow NON è cliccabile: nessun lightbox qui.) */
 (function impostaSlideshow(){
   const valide = (SITE.slideshowHome || []).filter(u => u && !u.includes("SOSTITUISCI"));
   const immagini = valide.length ? valide
@@ -533,6 +575,31 @@ $("areaVideo").innerHTML = SITE.videoYouTube.map(v =>
 function caricaVideo(el,id){
   el.outerHTML = `<iframe class="video-wrap" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"
      title="Video YouTube" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+
+/* ---- LIGHTBOX: popup immagine con sfondo scuro ---- */
+function apriLightbox(src, didascalia){
+  $("lbImg").src = src;
+  $("lbDidascalia").textContent = didascalia || "";
+  $("lightbox").classList.add("aperto");
+}
+function chiudiLightbox(){
+  $("lightbox").classList.remove("aperto");
+  $("lbImg").src = "";   // libera la memoria
+}
+/* chiusura: click sullo sfondo scuro, sulla X, o tasto Esc */
+$("lightbox").addEventListener("click", e => {
+  if(e.target === $("lightbox") || e.target.classList.contains("lb-chiudi")) chiudiLightbox();
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") chiudiLightbox();
+});
+/* collega il click a tutte le immagini cliccabili (foto e prodotti) */
+function attivaLightbox(immagini, didascalie){
+  immagini.forEach((img, i) => {
+    img.classList.add("cliccabile");
+    img.addEventListener("click", () => apriLightbox(img.src, didascalie[i]));
+  });
 }
 
 /* ---- UTILITY NOMI FILE ---- */
@@ -609,6 +676,8 @@ async function prendiFile(cartella){
 function mostraFoto(lista){
   $("grigliaFoto").innerHTML = lista.map(f =>
     `<figure class="lavoro"><img src="${f.src}" alt="${escapeHtml(f.didascalia)}" loading="lazy"><figcaption>${escapeHtml(f.didascalia)}</figcaption></figure>`).join("");
+  attivaLightbox([...$("grigliaFoto").querySelectorAll("img")],
+                 lista.map(f => f.didascalia));
 }
 
 function mostraProdotti(lista){
@@ -619,6 +688,8 @@ function mostraProdotti(lista){
        ${p.prezzo ? `<div class="prezzo">${escapeHtml(p.prezzo)}</div>` : ""}
        ${p.descrizione ? `<div class="descrizione">${escapeHtml(p.descrizione)}</div>` : ""}
      </div>`).join("");
+  attivaLightbox([...$("grigliaProdotti").querySelectorAll("img")],
+                 lista.map(p => p.prezzo ? `${p.nome} — ${p.prezzo}` : p.nome));
 }
 function inserisciDescrizione(posizione, testo){
   const scheda = $("grigliaProdotti").children[posizione];
