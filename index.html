@@ -313,23 +313,26 @@ const SITE = {
     border-top:1px solid var(--linea);
     text-align:center; font-size:.82rem; color:var(--grigio-caldo); font-style:italic;
   }
-    /* ---------- DECORAZIONI STAGIONALI (layer davanti al sito) ---------- */
-  #decorazioni{
+/* ---------- DECORAZIONI STAGIONALI (layer davanti al sito) ---------- */
+#decorazioni{
   position:fixed; inset:0;
-  pointer-events:none;      /* non intercetta click e tocchi */
-  z-index:999;              /* sopra a tutto, anche al menu */
+  pointer-events:none;
+  z-index:999;
   overflow:hidden;
-  }
-  .decor{
+}
+.decor{
   position:absolute;
-  top:-8vh;                 /* parte poco sopra lo schermo */
+  top:-8vh;
   user-select:none;
   animation:caduta linear infinite;
-  }
-  @keyframes caduta{
-  0%   { transform:translateY(-10vh) rotate(0deg); }
-  100% { transform:translateY(115vh) rotate(360deg); }
-  }
+}
+@keyframes caduta{
+  0%   { transform:translateY(-10vh) translateX(var(--x0)) rotate(var(--r0)); }
+  25%  { transform:translateY(22vh)  translateX(var(--x1)) rotate(var(--r1)); }
+  50%  { transform:translateY(52vh)  translateX(var(--x2)) rotate(var(--r2)); }
+  75%  { transform:translateY(82vh)  translateX(var(--x3)) rotate(var(--r3)); }
+  100% { transform:translateY(115vh) translateX(var(--x0)) rotate(var(--r4)); }
+}
 </style>
 </head>
 <body>
@@ -708,23 +711,41 @@ function toggleMenu(){
     halloween: ["🎃","👻","🕸️","🦇"],
     sconti:    ["💯","🤑","💶","💸"]
   };
-  const personaggi = PERSONAGGI[SITE.tema];
-  if(!personaggi) return;                    // tema neutro: nessun layer
+ const personaggi = PERSONAGGI[SITE.tema];
+  if(!personaggi) return;
 
   const layer = document.createElement("div");
   layer.id = "decorazioni";
   document.body.appendChild(layer);
 
-  const NUMERO = 20;                         // quantità totale
+  const NUMERO = 14;
+  const casuale = (min, max) => min + Math.random() * (max - min);
+
   for(let i = 0; i < NUMERO; i++){
     const el = document.createElement("div");
     el.className = "decor";
     el.textContent = personaggi[Math.floor(Math.random() * personaggi.length)];
-    el.style.left = Math.random() * 100 + "vw";
-    el.style.fontSize = 16 + Math.random() * 26 + "px";   // misure miste
-    el.style.animationDuration = 7 + Math.random() * 10 + "s";  // più lento = più elegante
-    el.style.animationDelay = -(Math.random() * 15) + "s";      // partono già sparsi
-    el.style.opacity = .5 + Math.random() * .5;
+
+    el.style.left = casuale(-5, 100) + "vw";
+    el.style.fontSize = casuale(14, 44) + "px";
+    el.style.opacity = casuale(.4, 1);
+    el.style.animationDuration = casuale(7, 20) + "s";
+    el.style.animationDelay = -casuale(0, 20) + "s";
+
+    /* percorso unico per ogni elemento:
+       oscillazione laterale ±, rotazione in senso casuale */
+    const oscilla = casuale(-12, 12);          // ampiezza dello sway (vw)
+    const verso   = Math.random() < .5 ? 1 : -1; // senso di rotazione
+    el.style.setProperty("--x0", "0vw");
+    el.style.setProperty("--x1", (oscilla) + "vw");
+    el.style.setProperty("--x2", (-oscilla) + "vw");
+    el.style.setProperty("--x3", (oscilla * .6) + "vw");
+    el.style.setProperty("--r0", "0deg");
+    el.style.setProperty("--r1", (verso * casuale(60, 180)) + "deg");
+    el.style.setProperty("--r2", (verso * casuale(200, 380)) + "deg");
+    el.style.setProperty("--r3", (verso * casuale(420, 560)) + "deg");
+    el.style.setProperty("--r4", (verso * 720) + "deg");
+
     layer.appendChild(el);
   }
 })();
