@@ -48,7 +48,8 @@
 
 <script>
 const SITE = {
-  nomeNegozio: "A Tutta Coda",
+  nomeNegozio: "A Tutta Coda S.N.C.",
+  nomeTitolo: "",
   slogan: "Toelettatura con passione, stile e delicatezza",
 
   // ----- INTESTAZIONE -----
@@ -78,13 +79,20 @@ const SITE = {
     { nome: "Shampoo delicato", prezzo: "12,00 €", img: "SOSTITUISCI_FOTO_PROD.jpg", descrizione: "" }
   ],
 
+  /* YOUTUBE DISATTIVATO: decommenta per riattivare (ricorda anche HTML e JS più sotto)
   videoYouTube: [
     { id: "dQw4w9WgXcQ", titolo: "Titolo del video" }
   ],
+  */
+
+  /*personale: [
+    { nome: "Ottavia", ruolo: "Toelettatrice", bio: "bio\n bio\n", foto: "img/Ottavia.png" },
+    { nome: "Laura", ruolo: "Toelettatrice", bio: "Breve presentazione.", foto: "img/Laura.png" }
+  ],*/
 
   personale: [
-    { nome: "Ottavia", ruolo: "Toelettatrice", bio: "bio", foto: "img/Ottavia.png" },
-    { nome: "Laura", ruolo: "Toelettatrice", bio: "Breve presentazione.", foto: "img/Laura.png" }
+  { nome: "Ottavia", ruolo: "Toelettatrice", bio: "bio/ottavia.txt", foto: "img/Ottavia.png" },
+  { nome: "Laura",   ruolo: "Toelettatrice", bio: "bio/laura.txt",   foto: "img/Laura.png" }
   ],
 
   indirizzo: "Fossalta di Portogruaro, Via Aldo Moro 1 int.G2",
@@ -99,7 +107,7 @@ const SITE = {
     instagram: "https://www.instagram.com/atuttacoda",
     tiktok: "https://tiktok.com/@atuttacoda",
     facebook: "https://www.facebook.com/people/A-Tutta-Coda/61586968816106",
-    youtube: "https://youtube.com/@CANALE"
+    // youtube: "https://youtube.com/@CANALE",   // Decommenta per riattivare
   }
 };
 </script>
@@ -211,12 +219,12 @@ const SITE = {
 
   .descrizione{ font-size:1.08rem; line-height:1.9; max-width:680px; margin:36px auto 0; text-align:center; white-space:pre-line; }
 
-  .personale-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px; max-width:800px; margin:0 auto; }
+  .personale-grid{ display:grid; grid-template-columns:1fr; gap:40px; max-width:340px; margin:0 auto; }
   .persona{ text-align:center; }
   .persona img{ width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:18px; border:2px solid var(--rosso); padding:4px; }
   .persona h3{ font-weight:normal; color:var(--rosso); letter-spacing:.04em; }
   .persona .ruolo{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--grigio-caldo); margin:7px 0 14px; }
-  .persona .bio{ font-size:.97rem; line-height:1.7; font-style:italic; color:#5a4e51; }
+  .persona .bio{ font-size:.97rem; line-height:1.7; font-style:italic; color:#5a4e51; white-space:pre-line; }
 
   .mappa{ width:100%; height:360px; border:1px solid var(--linea); margin-bottom:34px; }
   .info-lista{ text-align:center; line-height:2.1; font-size:1.05rem; margin-bottom:30px; white-space:pre-line; }
@@ -422,6 +430,7 @@ const SITE = {
     <div class="personale-grid" id="grigliaPersonale"></div>
   </section>
 
+
   <!-- COME TROVARCI -->
   <section class="pagina" id="cometrovarci">
     <h2 class="sezione">Come trovarci</h2>
@@ -454,11 +463,13 @@ const SITE = {
     <div class="foto-lavori" id="grigliaFoto"></div>
     <p class="msg-foto" id="msgFoto"></p>
 
+     <!-- YOUTUBE DISATTIVATO: rimuovi i commenti per riattivare
     <div class="blocco-video">
       <div class="sottosezione">Video</div>
       <div id="areaVideo"></div>
       <p class="nota-privacy">I video vengono caricati da YouTube soltanto quando li avvii.</p>
     </div>
+    -->
   </section>
 
   <!-- PRODOTTI -->
@@ -502,7 +513,7 @@ const $ = id => document.getElementById(id);
 $("titoloHeader").textContent = SITE.nomeNegozio;
 $("sloganHeader").textContent = SITE.slogan || "";
 $("footNome").textContent = SITE.nomeNegozio;
-$("introLinea").textContent = SITE.nomeNegozio;
+$("introLinea").textContent = SITE.nomeTitolo;
 $("logoImg").src = SITE.logoURL;
 $("descrizione").textContent = SITE.descrizione;
 $("anno").textContent = new Date().getFullYear();
@@ -556,6 +567,19 @@ $("grigliaPersonale").innerHTML = SITE.personale.map(p =>
      <p class="bio">${p.bio}</p>
    </div>`).join("");
 
+/* Sostituisce le bio che puntano a un file .txt con il testo del file */
+SITE.personale.forEach((p, i) => {
+  if(p.bio && p.bio.endsWith(".txt")){
+    fetch(p.bio)
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(testo => {
+        const el = document.querySelectorAll("#grigliaPersonale .bio")[i];
+        if(el && testo.trim()) el.textContent = testo.trim();
+      })
+      .catch(() => {});
+  }
+});
+
 const q = `${SITE.lat},${SITE.lon}`;
 const URL_MAPPA = `https://www.openstreetmap.org/export/embed.html?bbox=${SITE.lon-0.004}%2C${SITE.lat-0.002}%2C${SITE.lon+0.004}%2C${SITE.lat+0.002}&layer=mapnik&marker=${SITE.lat}%2C${SITE.lon}`;
 $("infoContatti").innerHTML = `<strong>Indirizzo</strong> ${SITE.indirizzo}<br><strong>Telefono</strong> ${SITE.telefono}<br><strong>Email</strong> ${SITE.email}`;
@@ -563,7 +587,7 @@ $("infoOrari").textContent = SITE.orari;
 $("linkGM").href = `https://maps.app.goo.gl/ThsnSByPNqFhjFSLA`;
 $("linkOSM").href = `https://www.openstreetmap.org/?mlat=${SITE.lat}&mlon=${SITE.lon}#map=17/${SITE.lat}/${SITE.lon}`;
 
-/* ---- VIDEO (YouTube, click-to-load) ---- */
+/* ---- VIDEO (YouTube, click-to-load) ---- YOUTUBE DISATTIVATO
 $("areaVideo").innerHTML = SITE.videoYouTube.map(v =>
   `<div class="video-wrap" onclick="caricaVideo(this,'${v.id}')">
      <img class="thumb" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Anteprima: ${v.titolo}" loading="lazy">
@@ -575,6 +599,8 @@ function caricaVideo(el,id){
   el.outerHTML = `<iframe class="video-wrap" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"
      title="Video YouTube" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }
+*/
+/* ---- VIDEO (YouTube, click-to-load) ---- */
 
 /* ---- LIGHTBOX: popup immagine con sfondo scuro ---- */
 function apriLightbox(src, didascalia){
