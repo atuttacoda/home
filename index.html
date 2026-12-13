@@ -26,6 +26,10 @@
   tra le foto in dissolvenza.
   Se l'elenco è vuoto viene mostrata la sola fotoNegozio.
 
+  BIO DEL PERSONALE:
+  scrivi in "bio" il PERCORSO di un file .txt (es. "bio/ottavia.txt")
+  e il testo verrà caricato da lì; oppure un testo diretto.
+
   FOTO E PRODOTTI — ordine di lettura automatico:
   2) cartelle del repository GitHub (se githubUser/githubRepo compilati)
   3) liste manuali qui sotto (fotoLavori / prodotti)
@@ -123,7 +127,7 @@ const SITE = {
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
-  body{ font-family: Georgia, "Times New Roman", serif; color:#2b2224; background:#fff; }
+  body{ font-family: Georgia, "Times New Roman", serif; color:#2b2224; background:#fff; overflow-x:hidden; }
 
   header{
     background:#fff;
@@ -226,7 +230,20 @@ const SITE = {
   .persona img{ width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:18px; border:2px solid var(--rosso); padding:4px; }
   .persona h3{ font-weight:normal; color:var(--rosso); letter-spacing:.04em; }
   .persona .ruolo{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--grigio-caldo); margin:7px 0 14px; }
-  .persona .bio{ font-size:1.12rem; line-height:1.8; font-style:italic; color:#5a4e51; white-space:pre-line; }
+  .persona .bio{
+    font-size:1.12rem; line-height:1.8; font-style:italic; color:#5a4e51; white-space:pre-line;
+    /* BREAKOUT: la bio esce dal main (920px) e occupa quasi tutta la finestra */
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+    /* margini laterali "umani": min 24px, ~4% della finestra, max 70px */
+    padding-left:clamp(24px, 4vw, 70px);
+    padding-right:clamp(24px, 4vw, 70px);
+  }
+  /* Se le bio saranno testi lunghi, scommenta la riga qui sotto per
+     un testo allineato a sinistra (più leggibile su righe larghe):
+  .persona .bio{ text-align:left; }
+  */
 
   .mappa{ width:100%; height:360px; border:1px solid var(--linea); margin-bottom:34px; }
   .info-lista{ text-align:center; line-height:2.1; font-size:1.05rem; margin-bottom:30px; white-space:pre-line; }
@@ -562,10 +579,13 @@ $("anno").textContent = new Date().getFullYear();
   }
 })();
 
+/* RUOLO (QUALIFICA) NASCOSTO: per riattivarlo elimina il commento HTML
+   e riattiva la riga <div class="ruolo">${p.ruolo}</div> qui sotto */
 $("grigliaPersonale").innerHTML = SITE.personale.map(p =>
   `<div class="persona">
      <img src="${p.foto}" alt="Foto di ${p.nome}">
-     <h3>${p.nome}</h3><div class="ruolo">${p.ruolo}</div>
+     <h3>${p.nome}</h3><!-- RUOLO NASCOSTO
+     <div class="ruolo">${p.ruolo}</div>-->
      <p class="bio">${p.bio}</p>
    </div>`).join("");
 
@@ -589,7 +609,9 @@ $("infoOrari").textContent = SITE.orari;
 $("linkGM").href = `https://maps.app.goo.gl/ThsnSByPNqFhjFSLA`;
 $("linkOSM").href = `https://www.openstreetmap.org/?mlat=${SITE.lat}&mlon=${SITE.lon}#map=17/${SITE.lat}/${SITE.lon}`;
 
-/* ---- VIDEO (YouTube, click-to-load) ---- YOUTUBE DISATTIVATO
+/* ---- VIDEO (YouTube, click-to-load) ---- YOUTUBE DISATTIVATO:
+   per riattivare decommenta questo blocco, l'array videoYouTube
+   nel SITE e l'HTML della sezione video nella pagina lavori
 $("areaVideo").innerHTML = SITE.videoYouTube.map(v =>
   `<div class="video-wrap" onclick="caricaVideo(this,'${v.id}')">
      <img class="thumb" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Anteprima: ${v.titolo}" loading="lazy">
@@ -602,7 +624,6 @@ function caricaVideo(el,id){
      title="Video YouTube" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }
 */
-/* ---- VIDEO (YouTube, click-to-load) ---- */
 
 /* ---- LIGHTBOX: popup immagine con sfondo scuro ---- */
 function apriLightbox(src, didascalia){
