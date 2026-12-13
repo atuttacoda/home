@@ -7,51 +7,6 @@
 <link rel="apple-touch-icon" href="img/logo.webp">
 <title>A Tutta Coda — Toelettatura</title>
 
-<!-- ============================================================
-  GUIDA RAPIDA ALLA MODIFICA
-  ------------------------------------------------------------
-  Tutti i contenuti sono nel blocco SITE qui sotto.
-  Modifica SOLO il testo tra virgolette.
-  Per andare a capo dentro un testo usa \n (barra ROVESCIA!,
-  non "/n"), tutto su una riga, es.:
-      orari: "Lun–Ven 9:00–19:00\nSab 9:00–13:00",
-
-  BANNER INTESTAZIONE:
-  metti il file nella cartella del sito e compila bannerURL →
-  il banner sostituisce logo e scritte.
-
-  SLIDESHOW HOME:
-  metti 2 o più immagini nell'elenco slideshowHome (percorsi
-  relativi ad index.html, es. "img/foto1.jpg") e la home scorre
-  tra le foto in dissolvenza.
-  Se l'elenco è vuoto viene mostrata la sola fotoNegozio.
-
-  BIO DEL PERSONALE:
-  scrivi in "bio" il PERCORSO di un file .txt (es. "bio/ottavia.txt")
-  e il testo verrà caricato da lì; oppure un testo diretto.
-
-  FOTO E PRODOTTI — ordine di lettura automatico:
-  2) cartelle del repository GitHub (se githubUser/githubRepo compilati)
-  3) liste manuali qui sotto (fotoLavori / prodotti)
-
-  - Cartella FOTO: didascalia dal nome file:
-    "tosatura-cocker.jpg" → "Tosatura cocker"
-  - Cartella PRODOTTI: "shampoo-delicato-12,50.jpg"
-    → Shampoo delicato · 12,50 € ; descrizione opzionale da
-    "shampoo-delicato-12,50.txt" (testo sotto il prezzo).
-  - Le immagini di foto e prodotti NON vengono ritagliate:
-    mostrate intere, centrate, su un fondo neutro chiaro.
-
-  LIGHTBOX:
-  le immagini di foto e prodotti sono CLICCABILI: si aprono
-  in grande al centro dello schermo, con il resto della pagina
-  scurito. Si chiude cliccando lo sfondo scuro, la X, o Esc.
-  La slideshow della home NON è cliccabile (by design).
-
-  TEMI SELEZIONABILI
-  neutro | natalizio | pasquale | estivo | halloween | sconti
-============================================================ -->
-
 <script>
 const SITE = {
   nomeNegozio: "A Tutta Coda S.N.C.",
@@ -59,42 +14,42 @@ const SITE = {
   slogan: "Toelettatura con passione, stile e delicatezza",
 
   // ----- INTESTAZIONE -----
-  bannerURL: "img/logo_banner.webp",                      // sostituisce logo e scritte
-  logoURL: "SOSTITUISCI_CON_LINK_LOGO.png",                // usato solo se bannerURL è vuoto
+  bannerURL: "img/logo_banner.webp",
+  logoURL: "SOSTITUISCI_CON_LINK_LOGO.png",
 
   // ----- SLIDESHOW HOME -----
-  slideshowHome: ["img/foto.png", "img/foto1.png","img/foto2.png"],         // es. [ "img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg" ]
-  fotoNegozio: "",   // usata se la lista è vuota
+  slideshowHome: ["img/foto.png", "img/foto1.png","img/foto2.png"],
+  fotoNegozio: "",
   descrizione: "Il tuo punto di riferimento per tutto ciò che riguarda i nostri amici a quattro zampe! 🐶🐱 \nQui troverai novità, nuovi arrivi, offerte speciali \npromozioni, consigli e tante curiosità dal mondo Pet",
 
   // ----- CARTELLE AUTOMATICHE -----
   githubUser: "atuttacoda",
   githubRepo: "home",
   fotoFolder: "foto",
-  prodottiFolder: "prodotti",
-  
+  // SOTTOCATEGORIE PRODOTTI: ogni sottocartella diventa una PAGINA
+  // propria (raggiungibile dal menu) con URL dedicato:
+  // index.html#cibo, index.html#snack, index.html#accessori
+  prodottiCategorie: [
+    { id: "cibo",      nome: "Cibo",      cartella: "prodotti/cibo" },
+    { id: "snack",     nome: "Snack",     cartella: "prodotti/snack" },
+    { id: "accessori", nome: "Accessori", cartella: "prodotti/accessori" }
+  ],
+
   // ----- TEMA -----
-  tema: "natalizio",   // neutro | natalizio | pasquale | estivo | halloween | sconti
-  
+  tema: "natalizio",
+
   // fallback manuali (usati solo se le cartelle non sono raggiungibili)
   fotoLavori: [
     { src: "SOSTITUISCI_FOTO_LAVORO_1.jpg", didascalia: "Tosatura cocker spaniel" },
     { src: "SOSTITUISCI_FOTO_LAVORO_2.jpg", didascalia: "Bagno e spazzolatura gatto persiano" }
   ],
+  // Prodotti manuali di esempio: usati SOLO se le cartelle non rispondono.
+  // L'id deve corrispondere a una categoria di prodottiCategorie.
   prodotti: [
-    { nome: "Shampoo delicato", prezzo: "12,00 €", img: "SOSTITUISCI_FOTO_PROD.jpg", descrizione: "" }
+    { categoria: "cibo",      nome: "Croccantini pollo e riso", prezzo: "24,90 €", img: "SOSTITUISCI_PROD_CIBO.jpg", descrizione: "" },
+    { categoria: "snack",     nome: "Biscotti per cani",        prezzo: "5,50 €",  img: "SOSTITUISCI_PROD_SNACK.jpg", descrizione: "" },
+    { categoria: "accessori", nome: "Cuccia morbida",           prezzo: "39,00 €", img: "SOSTITUISCI_PROD_ACC.jpg", descrizione: "" }
   ],
-
-  /* YOUTUBE DISATTIVATO: decommenta per riattivare (ricorda anche HTML e JS più sotto)
-  videoYouTube: [
-    { id: "dQw4w9WgXcQ", titolo: "Titolo del video" }
-  ],
-  */
-
-  /*personale: [
-    { nome: "Ottavia", ruolo: "Toelettatrice", bio: "bio\n bio\n", foto: "img/Ottavia.png" },
-    { nome: "Laura", ruolo: "Toelettatrice", bio: "Breve presentazione.", foto: "img/Laura.png" }
-  ],*/
 
   personale: [
   { nome: "Ottavia", ruolo: "Toelettatrice", bio: "bio/ottavia.txt", foto: "img/Ottavia.png" },
@@ -113,7 +68,6 @@ const SITE = {
     instagram: "https://www.instagram.com/atuttacoda",
     tiktok: "https://tiktok.com/@atuttacoda",
     facebook: "https://www.facebook.com/people/A-Tutta-Coda/61586968816106",
-    // youtube: "https://youtube.com/@CANALE",   // Decommenta per riattivare
   }
 };
 </script>
@@ -144,7 +98,6 @@ const SITE = {
   }
   .brand .slogan{ font-style:italic; font-size:.85rem; color:var(--grigio-caldo); letter-spacing:.04em; }
 
-  /* banner alternativo: quando attivo sostituisce logo e scritte */
   #bannerHeader{
     display:none;
     flex:1 1 auto; min-width:0;
@@ -177,6 +130,35 @@ const SITE = {
     transition:padding-left .2s, opacity .2s; cursor:pointer;
   }
   nav a:hover{ padding-left:10px; opacity:.75; }
+
+  /* ---- Sotto-menu a comparsa ---- */
+  .voce-sottomenu{
+    position:relative;
+    border-bottom:1px solid var(--linea);
+  }
+  .voce-sottomenu > a{
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom:none;
+  }
+  .freccia{
+    display:inline-block;
+    transition:transform .25s ease;
+    font-size:.8em;
+  }
+  .voce-sottomenu.aperta .freccia{ transform:rotate(90deg); }
+  .sottomenu{
+    max-height:0; overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .voce-sottomenu.aperta .sottomenu{ max-height:260px; }
+  .sottomenu a{
+    font-size:.85rem; letter-spacing:.1em;
+    padding:12px 2px 12px 16px;
+    color:var(--grigio-caldo);
+    border-bottom:none;
+  }
+  .sottomenu a:hover{ color:var(--rosso); padding-left:22px; }
+
   .overlay{ position:fixed; inset:0; background:rgba(43,34,36,.35); opacity:0; pointer-events:none; transition:opacity .3s; z-index:40; }
   .overlay.show{ opacity:1; pointer-events:auto; }
 
@@ -204,7 +186,6 @@ const SITE = {
     text-transform:uppercase; font-size:.8rem; margin-bottom:26px;
   }
 
-  /* ---------- SLIDESHOW HOME ---------- */
   #slideshow{
     position:relative;
     width:100%; height:420px;
@@ -232,18 +213,13 @@ const SITE = {
   .persona .ruolo{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--grigio-caldo); margin:7px 0 14px; }
   .persona .bio{
     font-size:1.12rem; line-height:1.8; font-style:italic; color:#5a4e51; white-space:pre-line;
-    /* BREAKOUT: la bio esce dal main (920px) e occupa quasi tutta la finestra */
     width:100vw;
     margin-left:calc(50% - 50vw);
     margin-right:calc(50% - 50vw);
-    /* margini laterali "umani": min 24px, ~4% della finestra, max 70px */
     padding-left:clamp(24px, 4vw, 70px);
     padding-right:clamp(24px, 4vw, 70px);
+    text-align:left;
   }
-  /* Se le bio saranno testi lunghi, scommenta la riga qui sotto per
-     un testo allineato a sinistra (più leggibile su righe larghe):
-  .persona .bio{ text-align:left; }
-  */
 
   .mappa{ width:100%; height:360px; border:1px solid var(--linea); margin-bottom:34px; }
   .info-lista{ text-align:center; line-height:2.1; font-size:1.05rem; margin-bottom:30px; white-space:pre-line; }
@@ -265,9 +241,6 @@ const SITE = {
     gap:26px; margin-bottom:16px;
   }
   figure.lavoro{ margin:0; }
-
-  /* Immagini dei lavori: mostrate INTERE, senza ritagli,
-     centrate su fondo neutro (object-fit:contain). */
   figure.lavoro img{
     width:100%; height:260px;
     object-fit:contain;
@@ -278,34 +251,66 @@ const SITE = {
     text-align:center; font-style:italic; font-size:.92rem;
     padding:12px 6px; color:#5a4e51; border-bottom:1px solid var(--linea);
   }
-  .blocco-video{ margin-top:46px; }
-  .video-wrap{
-    position:relative; width:100%; max-width:660px; aspect-ratio:16/9;
-    margin:0 auto; cursor:pointer; display:block; border:0; background:#111;
-  }
-  .video-wrap img.thumb{ width:100%; height:100%; object-fit:cover; opacity:.85; }
-  .play{
-    position:absolute; inset:0; margin:auto; width:70px; height:50px;
-    background:var(--rosso); border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .play::after{
-    content:""; border-left:20px solid #fff; border-top:12px solid transparent;
-    border-bottom:12px solid transparent; margin-left:4px;
-  }
-  .video-titolo{
-    text-align:center; font-weight:normal; color:var(--rosso);
-    letter-spacing:.05em; margin:14px 0 36px;
-  }
   .msg-foto{ text-align:center; font-style:italic; color:var(--grigio-caldo); font-size:.95rem; margin:10px 0 30px; }
+
+  /* ---------- PRODOTTI: linguette (solo nella vista "tutti") + ricerca ---------- */
+  .categorie-row{
+    display:flex; justify-content:center; flex-wrap:wrap;
+    gap:10px; margin:0 0 26px;
+  }
+  .categoria-tab{
+    font-family:inherit;
+    color:var(--grigio-caldo); background:none;
+    border:1px solid var(--linea);
+    padding:10px 22px; cursor:pointer;
+    font-size:.85rem; letter-spacing:.14em; text-transform:uppercase;
+    transition:all .2s;
+  }
+  .categoria-tab:hover{ border-color:var(--rosso); color:var(--rosso); }
+  .categoria-tab.attiva{
+    background:var(--rosso); border-color:var(--rosso); color:#fff;
+  }
+  .ricerca-wrap{
+    max-width:420px; margin:0 auto 34px;
+    position:relative;
+  }
+  #ricercaProdotti{
+    width:100%;
+    font-family:inherit; font-size:1rem;
+    color:#2b2224;
+    padding:12px 44px 12px 16px;
+    border:1px solid var(--linea);
+    background:#faf5f5;
+    outline:none;
+    transition:border-color .2s;
+  }
+  #ricercaProdotti:focus{ border-color:var(--rosso); }
+  .ricerca-icone{
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    color:var(--grigio-caldo); font-size:1.05rem; pointer-events:none;
+  }
+  .ricerca-reset{
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    background:none; border:none; cursor:pointer;
+    color:var(--grigio-caldo); font-size:1.05rem; display:none;
+    font-family:Arial, sans-serif;
+    padding:2px 4px;
+  }
+  .ricerca-wrap.ha-testo .ricerca-reset{ display:block; }
+  .ricerca-wrap.ha-testo .ricerca-icone{ display:none; }
+  #contatoreRisultati{
+    text-align:center; font-style:italic; color:var(--grigio-caldo);
+    font-size:.9rem; margin:-20px 0 24px;
+    display:none;
+  }
+  .etichetta-categoria{
+    text-align:center; color:var(--grigio-caldo);
+    letter-spacing:.2em; text-transform:uppercase; font-size:.8rem;
+    margin-bottom:22px;
+  }
 
   .prodotti-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:34px; max-width:860px; margin:0 auto; }
   .prodotto{ text-align:center; }
-
-  /* Immagini prodotto: mostrate INTERE, senza ritagli.
-     Riquadro fisso e neutro, foto centrata dentro (object-fit:contain).
-     Se preferisci foto a grandezza naturale (griglia meno allineata):
-     metti height:auto al posto di 220px. */
   .prodotto img{
     width:100%; height:220px;
     object-fit:contain;
@@ -317,6 +322,12 @@ const SITE = {
   .prodotto .descrizione{
     margin:10px 4px 20px; font-size:.93rem; line-height:1.65;
     font-style:italic; color:#5a4e51; white-space:pre-line;
+  }
+  .prodotto .categoria-tag{
+    display:inline-block; font-size:.68rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--grigio-caldo);
+    border:1px solid var(--linea);
+    padding:3px 8px; margin-top:8px;
   }
 
   footer{ background:#fff; color:var(--rosso); border-top:3px solid var(--rosso); padding:52px 30px 26px; }
@@ -345,69 +356,66 @@ const SITE = {
     border-top:1px solid var(--linea);
     text-align:center; font-size:.82rem; color:var(--grigio-caldo); font-style:italic;
   }
-  
-/* ---------- COME TROVARCI: due colonne ---------- */
-.due-colonne{
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:30px; margin-bottom:38px;
-}
-.col-info{ text-align:center; padding:10px 12px; }
-.col-titolo{
-  font-weight:normal; letter-spacing:.2em; text-transform:uppercase;
-  font-size:.88rem; color:var(--grigio-caldo); margin-bottom:14px;
-}
-.col-info .info-lista{ margin-bottom:0; line-height:1.7; }
-@media (max-width:650px){
-  .due-colonne{ grid-template-columns:1fr; gap:24px; }
-}
-/* ---------- IMMAGINI CLICCABILI (lightbox) ---------- */
-.cliccabile{ cursor:zoom-in; }
-#lightbox{
-  position:fixed; inset:0; z-index:1000;
-  display:flex; align-items:center; justify-content:center;
-  flex-direction:column;
-  background:rgba(20,8,9,.9);
-  opacity:0; pointer-events:none;
-  transition:opacity .3s ease;
-  padding:30px 20px 40px;
-}
-#lightbox.aperto{ opacity:1; pointer-events:auto; }
-#lightbox img{
-  max-width:min(90vw,900px); max-height:72vh;
-  object-fit:contain; display:block;
-  border:6px solid #fff;
-  box-shadow:0 24px 70px rgba(0,0,0,.55);
-}
-#lightbox .lb-didascalia{
-  color:#fff; margin-top:18px; font-style:italic;
-  font-size:.98rem; text-align:center; max-width:85vw;
-}
-#lightbox .lb-chiudi{
-  position:absolute; top:10px; right:22px;
-  color:#fff; font-size:40px; line-height:1;
-  cursor:pointer; user-select:none;
-  font-family:Arial, sans-serif;
-}
-/* ---------- DECORAZIONI STAGIONALI (layer davanti al sito) ---------- */
-#decorazioni{
-  position:fixed; inset:0;
-  pointer-events:none;
-  z-index:999;
-  overflow:hidden;
-}
-.decor{
-  position:absolute;
-  top:-8vh;
-  user-select:none;
-  animation:caduta linear infinite;
-}
-@keyframes caduta{
-  0%   { transform:translateY(-10vh) translateX(var(--x0)) rotate(var(--r0)); }
-  25%  { transform:translateY(22vh)  translateX(var(--x1)) rotate(var(--r1)); }
-  50%  { transform:translateY(52vh)  translateX(var(--x2)) rotate(var(--r2)); }
-  75%  { transform:translateY(82vh)  translateX(var(--x3)) rotate(var(--r3)); }
-  100% { transform:translateY(115vh) translateX(var(--x0)) rotate(var(--r4)); }
-}
+
+  .due-colonne{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:30px; margin-bottom:38px;
+  }
+  .col-info{ text-align:center; padding:10px 12px; }
+  .col-titolo{
+    font-weight:normal; letter-spacing:.2em; text-transform:uppercase;
+    font-size:.88rem; color:var(--grigio-caldo); margin-bottom:14px;
+  }
+  .col-info .info-lista{ margin-bottom:0; line-height:1.7; }
+  @media (max-width:650px){
+    .due-colonne{ grid-template-columns:1fr; gap:24px; }
+  }
+  .cliccabile{ cursor:zoom-in; }
+  #lightbox{
+    position:fixed; inset:0; z-index:1000;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column;
+    background:rgba(20,8,9,.9);
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease;
+    padding:30px 20px 40px;
+  }
+  #lightbox.aperto{ opacity:1; pointer-events:auto; }
+  #lightbox img{
+    max-width:min(90vw,900px); max-height:72vh;
+    object-fit:contain; display:block;
+    border:6px solid #fff;
+    box-shadow:0 24px 70px rgba(0,0,0,.55);
+  }
+  #lightbox .lb-didascalia{
+    color:#fff; margin-top:18px; font-style:italic;
+    font-size:.98rem; text-align:center; max-width:85vw;
+  }
+  #lightbox .lb-chiudi{
+    position:absolute; top:10px; right:22px;
+    color:#fff; font-size:40px; line-height:1;
+    cursor:pointer; user-select:none;
+    font-family:Arial, sans-serif;
+  }
+  #decorazioni{
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:999;
+    overflow:hidden;
+  }
+  .decor{
+    position:absolute;
+    top:-8vh;
+    user-select:none;
+    animation:caduta linear infinite;
+  }
+  @keyframes caduta{
+    0%   { transform:translateY(-10vh) translateX(var(--x0)) rotate(var(--r0)); }
+    25%  { transform:translateY(22vh)  translateX(var(--x1)) rotate(var(--r1)); }
+    50%  { transform:translateY(52vh)  translateX(var(--x2)) rotate(var(--r2)); }
+    75%  { transform:translateY(82vh)  translateX(var(--x3)) rotate(var(--r3)); }
+    100% { transform:translateY(115vh) translateX(var(--x0)) rotate(var(--r4)); }
+  }
 </style>
 </head>
 <body>
@@ -432,7 +440,12 @@ const SITE = {
   <a onclick="vai('chisiamo')">Chi siamo</a>
   <a onclick="vai('cometrovarci')">Come trovarci</a>
   <a onclick="vai('lavori')">I nostri lavori</a>
-  <a onclick="vai('prodotti')">I nostri prodotti</a>
+  <div class="voce-sottomenu" id="voceProdotti">
+    <a onclick="toggleSottomenu()">I nostri prodotti <span class="freccia">▸</span></a>
+    <div class="sottomenu" id="sottomenuCategorie">
+      <!-- voci generate da JS da SITE.prodottiCategorie -->
+    </div>
+  </div>
 </nav>
 
 <main>
@@ -448,7 +461,6 @@ const SITE = {
     <h2 class="sezione">Chi siamo</h2>
     <div class="personale-grid" id="grigliaPersonale"></div>
   </section>
-
 
   <!-- COME TROVARCI -->
   <section class="pagina" id="cometrovarci">
@@ -481,19 +493,26 @@ const SITE = {
     <div class="sottosezione">Fotografie</div>
     <div class="foto-lavori" id="grigliaFoto"></div>
     <p class="msg-foto" id="msgFoto"></p>
-
-     <!-- YOUTUBE DISATTIVATO: rimuovi i commenti per riattivare
-    <div class="blocco-video">
-      <div class="sottosezione">Video</div>
-      <div id="areaVideo"></div>
-      <p class="nota-privacy">I video vengono caricati da YouTube soltanto quando li avvii.</p>
-    </div>
-    -->
   </section>
 
-  <!-- PRODOTTI -->
+  <!-- PRODOTTI: una sola sezione riusata sia per "tutti i prodotti"
+       (con linguette) sia per le singole categorie (senza linguette) -->
   <section class="pagina" id="prodotti">
-    <h2 class="sezione">I nostri prodotti</h2>
+    <h2 class="sezione" id="titoloProdotti">I nostri prodotti</h2>
+
+    <div class="categorie-row" id="categorieRow">
+      <!-- linguette generate da JS (visibili solo nella vista "tutti") -->
+    </div>
+
+    <div class="ricerca-wrap" id="ricercaWrap">
+      <input type="text" id="ricercaProdotti" placeholder="Cerca un prodotto… (nome, tipo, prezzo)"
+             autocomplete="off" aria-label="Cerca prodotti">
+      <span class="ricerca-icone">🔍</span>
+      <button class="ricerca-reset" onclick="resetRicerca()" aria-label="Cancella la ricerca">&times;</button>
+    </div>
+
+    <p class="etichetta-categoria" id="etichettaCategoria"></p>
+    <p id="contatoreRisultati"></p>
     <div class="prodotti-grid" id="grigliaProdotti"></div>
     <p class="msg-foto" id="msgProdotti"></p>
   </section>
@@ -518,7 +537,6 @@ const SITE = {
   </div>
 </footer>
 
-<!-- LIGHTBOX: popup per le immagini cliccate -->
 <div id="lightbox">
   <span class="lb-chiudi" aria-label="Chiudi">&times;</span>
   <img id="lbImg" alt="">
@@ -537,8 +555,6 @@ $("logoImg").src = SITE.logoURL;
 $("descrizione").textContent = SITE.descrizione;
 $("anno").textContent = new Date().getFullYear();
 
-/* Intestazione: banner PNG pronto (sostituisce logo + scritte),
-   altrimenti restano logo, nome e slogan */
 (function impostaIntestazione(){
   if(SITE.bannerURL && !SITE.bannerURL.includes("SOSTITUISCI")){
     $("bannerHeader").src = SITE.bannerURL;
@@ -546,11 +562,7 @@ $("anno").textContent = new Date().getFullYear();
   }
 })();
 
-/* ---- SLIDESHOW HOME ----
-   Usa le immagini elencate in slideshowHome; se la lista è vuota
-   (o contiene ancora segnaposto) mostra la sola fotoNegozio.
-   Dissolvenza tra le foto ogni 3 secondi.
-   (La slideshow NON è cliccabile: nessun lightbox qui.) */
+/* ---- SLIDESHOW HOME ---- */
 (function impostaSlideshow(){
   const valide = (SITE.slideshowHome || []).filter(u => u && !u.includes("SOSTITUISCI"));
   const immagini = valide.length ? valide
@@ -579,8 +591,7 @@ $("anno").textContent = new Date().getFullYear();
   }
 })();
 
-/* RUOLO (QUALIFICA) NASCOSTO: per riattivarlo elimina il commento HTML
-   e riattiva la riga <div class="ruolo">${p.ruolo}</div> qui sotto */
+/* ---- Personale ---- */
 $("grigliaPersonale").innerHTML = SITE.personale.map(p =>
   `<div class="persona">
      <img src="${p.foto}" alt="Foto di ${p.nome}">
@@ -589,7 +600,6 @@ $("grigliaPersonale").innerHTML = SITE.personale.map(p =>
      <p class="bio">${p.bio}</p>
    </div>`).join("");
 
-/* Sostituisce le bio che puntano a un file .txt con il testo del file */
 SITE.personale.forEach((p, i) => {
   if(p.bio && p.bio.endsWith(".txt")){
     fetch(p.bio)
@@ -609,23 +619,7 @@ $("infoOrari").textContent = SITE.orari;
 $("linkGM").href = `https://maps.app.goo.gl/ThsnSByPNqFhjFSLA`;
 $("linkOSM").href = `https://www.openstreetmap.org/?mlat=${SITE.lat}&mlon=${SITE.lon}#map=17/${SITE.lat}/${SITE.lon}`;
 
-/* ---- VIDEO (YouTube, click-to-load) ---- YOUTUBE DISATTIVATO:
-   per riattivare decommenta questo blocco, l'array videoYouTube
-   nel SITE e l'HTML della sezione video nella pagina lavori
-$("areaVideo").innerHTML = SITE.videoYouTube.map(v =>
-  `<div class="video-wrap" onclick="caricaVideo(this,'${v.id}')">
-     <img class="thumb" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="Anteprima: ${v.titolo}" loading="lazy">
-     <div class="play" title="Avvia il video"></div>
-   </div>
-   <h3 class="video-titolo">${v.titolo}</h3>`).join("");
-
-function caricaVideo(el,id){
-  el.outerHTML = `<iframe class="video-wrap" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"
-     title="Video YouTube" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-}
-*/
-
-/* ---- LIGHTBOX: popup immagine con sfondo scuro ---- */
+/* ---- LIGHTBOX ---- */
 function apriLightbox(src, didascalia){
   $("lbImg").src = src;
   $("lbDidascalia").textContent = didascalia || "";
@@ -633,16 +627,14 @@ function apriLightbox(src, didascalia){
 }
 function chiudiLightbox(){
   $("lightbox").classList.remove("aperto");
-  $("lbImg").src = "";   // libera la memoria
+  $("lbImg").src = "";
 }
-/* chiusura: click sullo sfondo scuro, sulla X, o tasto Esc */
 $("lightbox").addEventListener("click", e => {
   if(e.target === $("lightbox") || e.target.classList.contains("lb-chiudi")) chiudiLightbox();
 });
 document.addEventListener("keydown", e => {
   if(e.key === "Escape") chiudiLightbox();
 });
-/* collega il click a tutte le immagini cliccabili (foto e prodotti) */
 function attivaLightbox(immagini, didascalie){
   immagini.forEach((img, i) => {
     img.classList.add("cliccabile");
@@ -682,16 +674,11 @@ function escapeHtml(testo){
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-/* ---- LETTURA CARTELLE ----
-   1) server locale (python -m http.server) → elenco directory HTML
-   2) repository GitHub → API pubblica
-   Entrambe restituiscono elenchi del tipo { name, url } */
-
+/* ---- LETTURA CARTELLE ---- */
 async function elencaCartellaLocale(cartella){
   const risposta = await fetch(cartella + "/");
   if(!risposta.ok) throw new Error("cartella non raggiungibile");
   const html = await risposta.text();
-  /* riconosce l'elenco directory del server locale di Python */
   if(!/Directory listing for/i.test(html)) throw new Error("non è un elenco directory");
   const doc = new DOMParser().parseFromString(html, "text/html");
   const nomi = [];
@@ -721,39 +708,6 @@ async function prendiFile(cartella){
   return await elencaCartellaGitHub(cartella);
 }
 
-function mostraFoto(lista){
-  $("grigliaFoto").innerHTML = lista.map(f =>
-    `<figure class="lavoro"><img src="${f.src}" alt="${escapeHtml(f.didascalia)}" loading="lazy"><figcaption>${escapeHtml(f.didascalia)}</figcaption></figure>`).join("");
-  attivaLightbox([...$("grigliaFoto").querySelectorAll("img")],
-                 lista.map(f => f.didascalia));
-}
-
-function mostraProdotti(lista){
-  $("grigliaProdotti").innerHTML = lista.map(p =>
-    `<div class="prodotto">
-       <img src="${p.img}" alt="${escapeHtml(p.nome)}" loading="lazy">
-       <div class="nome">${escapeHtml(p.nome)}</div>
-       ${p.prezzo ? `<div class="prezzo">${escapeHtml(p.prezzo)}</div>` : ""}
-       ${p.descrizione ? `<div class="descrizione">${escapeHtml(p.descrizione)}</div>` : ""}
-     </div>`).join("");
-  attivaLightbox([...$("grigliaProdotti").querySelectorAll("img")],
-                 lista.map(p => p.prezzo ? `${p.nome} — ${p.prezzo}` : p.nome));
-}
-function inserisciDescrizione(posizione, testo){
-  const scheda = $("grigliaProdotti").children[posizione];
-  if(scheda){
-    const div = document.createElement("div");
-    div.className = "descrizione";
-    div.textContent = testo.trim();
-    scheda.appendChild(div);
-  }
-}
-
-const fotoManualicheMostrabili = () =>
-  SITE.fotoLavori.filter(f => f.src && !f.src.includes("SOSTITUISCI"));
-const prodottiManualiMostrabili = () =>
-  SITE.prodotti.filter(p => p.img && !p.img.includes("SOSTITUISCI"));
-
 async function caricaTesto(url){
   const risposta = await fetch(url);
   if(!risposta.ok) throw new Error("testo non raggiungibile");
@@ -762,60 +716,237 @@ async function caricaTesto(url){
 
 const MSG_CARTELLE = "Cartella non raggiungibile. In locale: apri un terminale nella cartella del sito e lancia \"python -m http.server 8000\", poi visita http://localhost:8000 — oppure pubblica su GitHub e compila githubUser/githubRepo.";
 
-async function caricaContenuti(){
-  /* --- FOTO --- */
-  let fotoOK = false;
-  try{
-    const file = await prendiFile(SITE.fotoFolder);
-    const immagini = file
-      .filter(f => EXT_IMG.test(f.name))
-      .map(f => ({ src: f.url, didascalia: didascaliaDaNome(f.name) }));
-    if(immagini.length){ mostraFoto(immagini); fotoOK = true; }
-  }catch(e){}
-  if(!fotoOK){
-    const manuali = fotoManualicheMostrabili();
-    if(manuali.length) mostraFoto(manuali);
-    else $("msgFoto").textContent = MSG_CARTELLE;
+/* ================= PRODOTTI CON CATEGORIE ================= */
+
+let prodottiTutti = [];   // { categoria, img, nome, prezzo, descrizione, _key }
+let categoriaAttiva = "tutti";
+
+function nomeCategoria(id){
+  const c = SITE.prodottiCategorie.find(x => x.id === id);
+  return c ? c.nome : "";
+}
+function idCategoria(id){
+  return SITE.prodottiCategorie.some(c => c.id === id);
+}
+
+/* Linguette (vista "tutti") + voci del sotto-menu del menu laterale */
+function costruisciCategorieUI(){
+  $("categorieRow").innerHTML =
+    `<button class="categoria-tab attiva" data-cat="tutti" onclick="filtraDaTab('tutti')">Tutti</button>` +
+    SITE.prodottiCategorie.map(c =>
+      `<button class="categoria-tab" data-cat="${c.id}" onclick="filtraDaTab('${c.id}')">${c.nome}</button>`
+    ).join("");
+
+  /* Sotto-menu: ogni categoria è una PAGINA propria */
+  $("sottomenuCategorie").innerHTML =
+    `<a onclick="vai('prodotti')">Tutti i prodotti</a>` +
+    SITE.prodottiCategorie.map(c =>
+      `<a onclick="vai('${c.id}')">${c.nome}</a>`
+    ).join("");
+}
+
+/* Click su una linguetta della vista "tutti": solo filtro interno,
+   non cambia pagina né URL */
+function filtraDaTab(id){
+  categoriaAttiva = id;
+  document.querySelectorAll(".categoria-tab").forEach(b =>
+    b.classList.toggle("attiva", b.dataset.cat === id));
+  renderProdotti();
+}
+
+/* Configura la sezione prodotti come pagina categoria (senza linguette)
+   oppure come vista "tutti" (con linguette) */
+function configuraVista(idCategoriaOrNull, titolo){
+  $("titoloProdotti").textContent = titolo;
+  $("categorieRow").style.display = idCategoriaOrNull ? "none" : "";
+  categoriaAttiva = idCategoriaOrNull || "tutti";
+  document.querySelectorAll(".categoria-tab").forEach(b =>
+    b.classList.toggle("attiva", b.dataset.cat === categoriaAttiva));
+  if(idCategoriaOrNull){
+    $("voceProdotti").classList.add("aperta");   // lascia il sotto-menu aperto
+  }
+  renderProdotti();
+}
+
+/* Render della griglia secondo categoria attiva + testo ricerca */
+function renderProdotti(){
+  const testo = $("ricercaProdotti").value.trim().toLowerCase();
+  const parola = testo.replace(/[€,.\s]/g,"");
+
+  const filtrati = prodottiTutti.filter(p => {
+    const catOK = categoriaAttiva === "tutti" || p.categoria === categoriaAttiva;
+    if(!catOK) return false;
+    if(!testo) return true;
+    const nome = (p.nome || "").toLowerCase();
+    const catNome = (nomeCategoria(p.categoria) || "").toLowerCase();
+    const prezzo = (p.prezzo || "").toLowerCase();
+    const desc = (p.descrizione || "").toLowerCase();
+    return nome.includes(testo) || catNome.includes(testo) ||
+           prezzo.includes(testo) || desc.includes(testo) ||
+           (parola && prezzo.replace(/[€,.\s]/g,"").includes(parola));
+  });
+
+  const griglia = $("grigliaProdotti");
+  const catLabel = $("etichettaCategoria");
+
+  if(categoriaAttiva === "tutti"){
+    catLabel.textContent = testo ? `Risultati per “${testo}” in tutte le categorie` : "Tutte le categorie";
+  }else{
+    catLabel.textContent = nomeCategoria(categoriaAttiva) + (testo ? ` — ricerca: “${testo}”` : "");
   }
 
-  /* --- PRODOTTI (immagini + descrizioni da .txt) --- */
-  let prodottiOK = false;
-  try{
-    const file = await prendiFile(SITE.prodottiFolder);
-    const txtURL = {};
-    file.filter(f => EXT_TXT.test(f.name))
-        .forEach(f => { txtURL[chiaveAbbinamento(f.name)] = f.url; });
-    const immagini = file.filter(f => EXT_IMG.test(f.name));
-    if(immagini.length){
-      const prodotti = immagini.map(f => {
+  if(!filtrati.length){
+    griglia.innerHTML = "";
+    $("msgProdotti").textContent =
+      prodottiTutti.length
+        ? `Nessun prodotto trovato${testo ? ` per “${testo}”` : ""} in questa categoria.`
+        : MSG_CARTELLE;
+    $("contatoreRisultati").style.display = "none";
+    return;
+  }
+  $("msgProdotti").textContent = "";
+
+  $("contatoreRisultati").textContent =
+    `${filtrati.length} prodott${filtrati.length === 1 ? "o" : "i"} trovati`;
+  $("contatoreRisultati").style.display = testo ? "block" : "none";
+
+  griglia.innerHTML = filtrati.map(p =>
+    `<div class="prodotto">
+       <img src="${p.img}" alt="${escapeHtml(p.nome)}" loading="lazy">
+       <div class="nome">${escapeHtml(p.nome)}</div>
+       ${p.prezzo ? `<div class="prezzo">${escapeHtml(p.prezzo)}</div>` : ""}
+       ${p.descrizione ? `<div class="descrizione">${escapeHtml(p.descrizione)}</div>` : ""}
+       <span class="categoria-tag">${escapeHtml(nomeCategoria(p.categoria) || "")}</span>
+     </div>`).join("");
+
+  attivaLightbox([...griglia.querySelectorAll("img")],
+                 filtrati.map(p => p.prezzo ? `${p.nome} — ${p.prezzo}` : p.nome));
+}
+
+function resetRicerca(){
+  $("ricercaProdotti").value = "";
+  $("ricercaWrap").classList.remove("ha-testo");
+  renderProdotti();
+}
+
+$("ricercaProdotti").addEventListener("input", e => {
+  $("ricercaWrap").classList.toggle("ha-testo", !!e.target.value.trim());
+  renderProdotti();
+});
+
+/* Carica i prodotti dalle cartelle (una per categoria) + fallback manuale */
+async function caricaProdotti(){
+  const risultati = [];
+
+  for(const cat of SITE.prodottiCategorie){
+    try{
+      const file = await prendiFile(cat.cartella);
+      const txtURL = {};
+      file.filter(f => EXT_TXT.test(f.name))
+          .forEach(f => { txtURL[chiaveAbbinamento(f.name)] = f.url; });
+      const immagini = file.filter(f => EXT_IMG.test(f.name));
+      immagini.forEach(f => {
         const np = parseNomePrezzo(f.name);
-        return { img: f.url, nome: np.nome, prezzo: np.prezzo };
+        risultati.push({
+          categoria: cat.id,
+          img: f.url,
+          nome: np.nome,
+          prezzo: np.prezzo,
+          descrizione: "",
+          _key: chiaveAbbinamento(f.name)
+        });
       });
-      mostraProdotti(prodotti);
-      immagini.forEach((f, posizione) => {
+      /* descrizioni testuali affiancate ai prodotti */
+      immagini.forEach(f => {
         const urlTxt = txtURL[chiaveAbbinamento(f.name)];
         if(urlTxt){
-          caricaTesto(urlTxt)
-            .then(testo => { if(testo.trim()) inserisciDescrizione(posizione, testo); })
-            .catch(() => {});
+          caricaTesto(urlTxt).then(testo => {
+            const prod = risultati.find(r => r._key === chiaveAbbinamento(f.name) && r.categoria === cat.id);
+            if(prod && testo.trim()){
+              prod.descrizione = testo.trim();
+              renderProdotti();
+            }
+          }).catch(() => {});
         }
       });
-      prodottiOK = true;
-    }
-  }catch(e){}
-  if(!prodottiOK){
-    const manuali = prodottiManualiMostrabili();
-    if(manuali.length) mostraProdotti(manuali);
-    else $("msgProdotti").textContent = MSG_CARTELLE;
+    }catch(e){ /* cartella non raggiungibile: si ripiega sui manuali */ }
+  }
+
+  if(!risultati.length){
+    /* Fallback: prodotti manuali che hanno una categoria valida */
+    const manuali = (SITE.prodotti || []).filter(p =>
+      p.img && !p.img.includes("SOSTITUISCI") &&
+      SITE.prodottiCategorie.some(c => c.id === p.categoria));
+    manuali.forEach(p => risultati.push({
+      categoria: p.categoria, img: p.img, nome: p.nome,
+      prezzo: p.prezzo || "", descrizione: p.descrizione || ""
+    }));
+  }
+
+  prodottiTutti = risultati;
+  renderProdotti();
+}
+
+/* ================= NAVIGAZIONE =================
+   Pagine base: home, chisiamo, cometrovarci, lavori, prodotti
+   Pagine categoria: cibo, snack, accessori (da SITE.prodottiCategorie) */
+const pagineBase = ["home","chisiamo","cometrovarci","lavori","prodotti"];
+
+function toggleSottomenu(){
+  $("voceProdotti").classList.toggle("aperta");
+}
+
+function toggleMenu(){
+  $("menu").classList.toggle("open");
+  document.querySelector(".overlay").classList.toggle("show");
+}
+
+function attivaSezione(id){
+  document.querySelectorAll(".pagina").forEach(s => s.classList.remove("attiva"));
+  $("menu").classList.remove("open");
+  document.querySelector(".overlay").classList.remove("show");
+  $(id).classList.add("attiva");
+  if(id === "cometrovarci" && !$("mappaOSM").getAttribute("src")){
+    $("mappaOSM").src = URL_MAPPA;
+  }
+  window.scrollTo({top:0});
+}
+
+function vai(id){
+  const èCategoria = idCategoria(id);
+  if(!pagineBase.includes(id) && !èCategoria) id = "home";
+  if(("#" + id) !== location.hash){
+    history.pushState(null, "", "#" + id);
+  }
+  if(èCategoria){
+    const c = SITE.prodottiCategorie.find(x => x.id === id);
+    attivaSezione("prodotti");
+    configuraVista(id, c.nome);
+  }else{
+    attivaSezione(id);
+    if(id === "prodotti") configuraVista(null, "I nostri prodotti");
   }
 }
-caricaContenuti();
 
-$("footIndirizzo").innerHTML = SITE.indirizzo;
-$("footTelefono").innerHTML = "Tel. <a href='tel:" + SITE.telefono.replace(/\s/g,"") + "'>" + SITE.telefono + "</a>";
-$("footEmail").innerHTML = "<a href='mailto:" + SITE.email + "'>" + SITE.email + "</a>";
-$("footOrari").textContent = SITE.orari;
+/* All'avvio e ai tasti Avanti/Indietro: legge l'hash dell'URL
+   (es. index.html#prodotti, index.html#cibo) */
+function vaiDaHash(){
+  const h = (location.hash || "#home").replace("#","");
+  const èCategoria = idCategoria(h);
+  const pagina = pagineBase.includes(h) ? h : (èCategoria ? "prodotti" : "home");
 
+  if(èCategoria){
+    const c = SITE.prodottiCategorie.find(x => x.id === h);
+    attivaSezione("prodotti");
+    configuraVista(h, c.nome);
+  }else{
+    attivaSezione(pagina);
+    if(pagina === "prodotti") configuraVista(null, "I nostri prodotti");
+  }
+}
+window.addEventListener("popstate", vaiDaHash);
+
+/* ================= SOCIAL ================= */
 const icone = {
   whatsapp:`<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5 14.2c-.2.6-1.2 1.1-1.7 1.1-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.7 1.8.8 1.9c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.2.5.3.6.4 0 .2 0 .7-.3 1.3z"/></svg>`,
   telegram:`<svg viewBox="0 0 24 24"><path d="M21.9 3.4 2.7 10.9c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.3l-9.2 8.3-.3 5c.5 0 .8-.2 1.1-.6l2.7-2.6 5.6 4.2c1 .6 1.8.3 2-.9L22.6 4.7c.2-1-.4-1.6-1.4-1.3z"/></svg>`,
@@ -829,24 +960,7 @@ $("socialRow").innerHTML = Object.entries(SITE.social)
   .filter(([k,u]) => u && !u.includes("SOSTITUISCI"))
   .map(([k,u]) => `<a class="social-icona" href="${u}" target="_blank" rel="noopener" aria-label="${nomiSocial[k]}" title="${nomiSocial[k]}">${icone[k]}</a>`).join("");
 
-/* ---- Navigazione ---- */
-const pagineValide = ["home","chisiamo","cometrovarci","lavori","prodotti"];
-function vai(id){
-  if(!pagineValide.includes(id)) id = "home";
-  document.querySelectorAll(".pagina").forEach(s => s.classList.remove("attiva"));
-  $("menu").classList.remove("open");
-  document.querySelector(".overlay").classList.remove("show");
-  $(id).classList.add("attiva");
-  if(id === "cometrovarci" && !$("mappaOSM").getAttribute("src")){
-    $("mappaOSM").src = URL_MAPPA;
-  }
-  window.scrollTo({top:0});
-}
-function toggleMenu(){
-  $("menu").classList.toggle("open");
-  document.querySelector(".overlay").classList.toggle("show");
-}
-/* ---- Decorazioni stagionali ---- */
+/* ================= DECORAZIONI STAGIONALI ================= */
 (function impostaDecorazioni(){
   const PERSONAGGI = {
     natalizio: ["❄️","🎅","⛄","🎄","🎁"],
@@ -876,10 +990,8 @@ function toggleMenu(){
     el.style.animationDuration = casuale(7, 20) + "s";
     el.style.animationDelay = -casuale(0, 20) + "s";
 
-    /* percorso unico per ogni elemento:
-       oscillazione laterale ±, rotazione in senso casuale */
-    const oscilla = casuale(-12, 12);          // ampiezza dello sway (vw)
-    const verso   = Math.random() < .5 ? 1 : -1; // senso di rotazione
+    const oscilla = casuale(-12, 12);
+    const verso   = Math.random() < .5 ? 1 : -1;
     el.style.setProperty("--x0", "0vw");
     el.style.setProperty("--x1", (oscilla) + "vw");
     el.style.setProperty("--x2", (-oscilla) + "vw");
@@ -893,7 +1005,19 @@ function toggleMenu(){
     layer.appendChild(el);
   }
 })();
-vai("home");
+
+/* ================= AVVIO ================= */
+costruisciCategorieUI();
+
+$("footIndirizzo").innerHTML = SITE.indirizzo;
+$("footTelefono").innerHTML = "Tel. <a href='tel:" + SITE.telefono.replace(/\s/g,"") + "'>" + SITE.telefono + "</a>";
+$("footEmail").innerHTML = "<a href='mailto:" + SITE.email + "'>" + SITE.email + "</a>";
+$("footOrari").textContent = SITE.orari;
+
+(async function avvio(){
+  await caricaProdotti();
+  vaiDaHash();
+})();
 </script>
 </body>
 </html>
