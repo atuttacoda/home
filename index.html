@@ -674,7 +674,10 @@ function escapeHtml(testo){
     .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-/* ---- LETTURA CARTELLE ---- */
+/* ---- LETTURA CARTELLE ----
+   1) server locale (python -m http.server) → elenco directory HTML
+   2) repository GitHub → API pubblica
+   Entrambe restituiscono elenchi del tipo { name, url } */
 async function elencaCartellaLocale(cartella){
   const risposta = await fetch(cartella + "/");
   if(!risposta.ok) throw new Error("cartella non raggiungibile");
@@ -715,6 +718,33 @@ async function caricaTesto(url){
 }
 
 const MSG_CARTELLE = "Cartella non raggiungibile. In locale: apri un terminale nella cartella del sito e lancia \"python -m http.server 8000\", poi visita http://localhost:8000 — oppure pubblica su GitHub e compila githubUser/githubRepo.";
+
+/* ================= FOTO DEI LAVORI (cartella automatica) ================= */
+const fotoManualicheMostrabili = () =>
+  SITE.fotoLavori.filter(f => f.src && !f.src.includes("SOSTITUISCI"));
+
+function mostraFoto(lista){
+  $("grigliaFoto").innerHTML = lista.map(f =>
+    `<figure class="lavoro"><img src="${f.src}" alt="${escapeHtml(f.didascalia)}" loading="lazy"><figcaption>${escapeHtml(f.didascalia)}</figcaption></figure>`).join("");
+  attivaLightbox([...$("grigliaFoto").querySelectorAll("img")],
+                 lista.map(f => f.didascalia));
+}
+
+async function caricaFotoLavori(){
+  let fotoOK = false;
+  try{
+    const file = await prendiFile(SITE.fotoFolder);
+    const immagini = file
+      .filter(f => EXT_IMG.test(f.name))
+      .map(f => ({ src: f.url, didascalia: didascaliaDaNome(f.name) }));
+    if(immagini.length){ mostraFoto(immagini); fotoOK = true; }
+  }catch(e){}
+  if(!fotoOK){
+    const manuali = fotoManualicheMostrabili();
+    if(manuali.length) mostraFoto(manuali);
+    else $("msgFoto").textContent = MSG_CARTELLE;
+  }
+}
 
 /* ================= PRODOTTI CON CATEGORIE ================= */
 
@@ -1015,6 +1045,7 @@ $("footEmail").innerHTML = "<a href='mailto:" + SITE.email + "'>" + SITE.email +
 $("footOrari").textContent = SITE.orari;
 
 (async function avvio(){
+  caricaFotoLavori();
   await caricaProdotti();
   vaiDaHash();
 })();
